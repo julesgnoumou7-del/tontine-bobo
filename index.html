@@ -134,25 +134,6 @@ padding:8px 6px;
 border-bottom:1px solid #e2e8f0;
 text-align:center;
 }
-.avatar-petit{
-width:36px;
-height:36px;
-border-radius:50%;
-background:#dbeafe;
-color:#0b2a5b;
-display:flex;
-align-items:center;
-justify-content:center;
-font-weight:800;
-margin:0 auto;
-overflow:hidden;
-}
-.avatar-petit img{
-width:100%;
-height:100%;
-object-fit:cover;
-}
-.hidden{display:none}
 .badge{
 display:inline-block;
 padding:4px 10px;
@@ -169,14 +150,7 @@ border-radius:50%;
 background:#fff;
 border:3px solid #f59e0b;
 }
-.photo-equipe{
-width:80px;
-height:80px;
-object-fit:cover;
-border-radius:50%;
-border:3px solid #2563eb;
-background:#e2e8f0;
-}
+.hidden{display:none}
 .modal{
 position:fixed;
 inset:0;
@@ -215,507 +189,298 @@ Suivi des Absences - Annee
 </p>
 <p id="dateJour"></p>
 </header>
-<div class="wrap"><!-- PAGE CONNEXION -->
-<div id="pageConnexion" class="card">
-<h2>Connexion Equipe Educative</h2>
-<p>Choisissez votre role, puis tapez votre code.</p>
-<div class="flex">
-<button type="button" class="btn btn-blue" id="btnC">
-Conseiller
-</button>
-<button type="button" class="btn btn-green" id="btn1">
-Educateur 1
-</button>
-<button type="button" class="btn btn-orange" id="btn2">
-Educateur 2
-</button>
-</div>
-<label>Role choisi :</label>
-<input type="text" id="qui" readonly
-placeholder="Cliquez sur votre bouton">
-<label>Code d'acces :</label>
-<input type="password" id="codeAcces"
-placeholder="Votre code">
-<button type="button" class="btn btn-blue"
-id="btnContinuer">Continuer</button>
-<p id="msgErreur" class="hidden"
-style="color:#dc2626;font-weight:800">
-Choisissez d'abord votre role.
-</p>
+<div class="wrap"><div class="card">
+<h2>
+1. Ajouter des eleves
+- Copier depuis Excel
+</h2>
+<label>
+Annee scolaire
+</label>
+<select id="nouvelleAnnee">
+<option value="2026-2027">
+2026-2027
+</option>
+<option value="2025-2026">
+2025-2026
+</option>
+<option value="2024-2025">
+2024-2025
+</option>
+</select>
+<label>
+Classe
+</label>
+<select id="nouvelleClasse">
+<option value="2nde A">
+2nde A
+</option>
+<option value="2nde B">
+2nde B
+</option>
+<option value="1ere A">
+1ere A
+</option>
+<option value="Tle A">
+Tle A
+</option>
+<option value="3eme A">
+3eme A
+</option>
+<option value="4eme A">
+4eme A
+</option>
+<option value="6eme A">
+6eme A
+</option>
+<option value="5eme A">
+5eme A
+</option>
+</select>
+<label>
+Collez ici depuis Excel
+</label>
+<textarea
+id="zoneColleExcel"
+rows="5"
+placeholder="Collez : Nom - Matricule - Sexe">
+</textarea>
 <p style="font-size:12px">
-Codes de depart : C = C2026 /
-E1 = E12026 / E2 = E22026
+Astuce : Dans Excel,
+selectionnez vos lignes,
+Copier, puis venez ici,
+cliquez dans la zone,
+Coller.
 </p>
-</div>
-
-<!-- PAGE APP -->
-<div id="pageApp" class="hidden">
-
-<div class="card">
-<div class="flex">
-<b id="quiConnecte"></b>
-<button type="button" class="btn btn-gray"
-id="btnDeconnexion"
-style="flex:0 0 130px">Deconnexion</button>
-</div>
-<p>Annee active : <b id="anneeActive">
-2026-2027</b></p>
-<label>Changer d'annee :</label>
-<select id="anneeSelect"></select>
-<div class="flex">
-<input type="text" id="nouvelleAnnee"
-placeholder="Ex : 2027-2028">
-<button type="button" class="btn btn-gold"
-id="btnAnnee">Ajouter annee</button>
-</div>
-<label>Logo du lycee :</label>
-<input type="file" id="logoInput"
-accept="image/*">
-</div>
-
-<div class="card">
-<h2>Equipe Educative - Photos</h2>
-<div class="flex" style="text-align:center">
-<div style="flex:1">
-<img id="photoC" class="photo-equipe"
-src="https://via.placeholder.com/80?text=C"
-alt="C">
-<p id="nomC">M. Kabore</p>
-<input type="file" id="fileC" accept="image/*">
-</div>
-<div style="flex:1">
-<img id="photo1" class="photo-equipe"
-src="https://via.placeholder.com/80?text=E1"
-alt="E1">
-<p id="nom1">M. Ouedraogo</p>
-<input type="file" id="file1" accept="image/*">
-</div>
-<div style="flex:1">
-<img id="photo2" class="photo-equipe"
-src="https://via.placeholder.com/80?text=E2"
-alt="E2">
-<p id="nom2">Mme Sawadogo</p>
-<input type="file" id="file2" accept="image/*">
-</div>
-</div>
-<label>Mon nouveau nom :</label>
-<input type="text" id="nouveauNom">
-<label>Ancien code :</label>
-<input type="text" id="ancienCode">
-<label>Nouveau code :</label>
-<input type="text" id="nouveauCode">
-<button type="button" class="btn btn-blue"
-id="btnChangerMoi">
-Changer mon nom / mon code
-</button>
-</div>
-
-<div class="card">
-<h2>Professeurs par Matiere</h2>
-<div class="flex">
-<input type="text" id="profMatiere"
-placeholder="Matiere">
-<input type="text" id="profNom"
-placeholder="Nom professeur">
-</div>
-<button type="button" class="btn btn-green"
-id="btnAjoutProf">Ajouter professeur</button>
-<div id="listeProfs"></div>
-</div>
-
-<div class="card">
-<h2>Seuils d'Alerte</h2>
-<div class="flex">
-<div style="flex:1">
-<label>Avertir a partir de :</label>
-<input type="number" id="seuilAvertissement"
-value="5">
-</div>
-<div style="flex:1">
-<label>Convoquer a partir de :</label>
-<input type="number"
-id="seuilConvocationTotale" value="10">
-</div>
-</div>
-<button type="button" class="btn btn-orange"
-id="btnSauverSeuils">Sauver les seuils</button>
-  </div><div class="card">
-<h2>Ajouter un Eleve</h2>
-<label>Nom et Prenom :</label>
-<input type="text" id="eNom"
-placeholder="TRAORE Mariam">
-<div class="flex">
-<div style="flex:1">
-<label>Parent :</label>
-<input type="text" id="eParent">
-</div>
-<div style="flex:1">
-<label>Tel Parent :</label>
-<input type="text" id="eTel"
-placeholder="70123456">
-</div>
-</div>
-<div class="flex">
-<div style="flex:1">
-<label>Matricule :</label>
-<input type="text" id="eMatricule">
-</div>
-<div style="flex:1">
-<label>Sexe :</label>
-<select id="eSexe">
-<option value="F">F</option>
-<option value="M">M</option>
-</select>
-</div>
-<div style="flex:1">
-<label>Classe :</label>
-<select id="eClasse">
-<option>2nde A</option>
-<option>2nde B</option>
-<option>1ere A</option>
-<option>Tle A</option>
-<option>3eme A</option>
-<option>4eme A</option>
-<option>6eme A</option>
-<option>5eme A</option>
-</select>
-</div>
-</div>
-<label>Photo eleve :</label>
-<input type="file" id="ePhoto" accept="image/*">
-<label><input type="checkbox" id="eChef"
-style="width:auto"> Chef de classe</label>
-<button type="button" class="btn btn-green"
-id="btnAjoutEleve">Ajouter eleve</button>
-<div class="flex">
-<input type="text" id="nouvelleClasse"
-placeholder="Nouvelle classe : 4eme B">
-<button type="button" class="btn btn-blue"
-id="btnNouvelleClasse">Ajouter classe</button>
-</div>
-</div>
-
-<div class="card" style="border:2px solid #0b2a5b">
-<h2>Coller Toute la Liste - Tableau Excel Vierge</h2>
-<p style="font-size:13px">
-Copiez depuis Excel / WPS et collez ici.
-Meme 140 eleves, ca se range tout seul.
-<br>1) Juste les noms : DIALLO Moussa
-<br>2) Excel : 1 2026-001 DIALLO Moussa M
-<br>3) Avec | : DIALLO Moussa | 2026-001 | M
-</p>
-<label>Classe de cette liste :</label>
-<select id="classeListeComplete">
-<option>2nde A</option>
-<option>2nde B</option>
-<option>1ere A</option>
-<option>Tle A</option>
-<option>3eme A</option>
-<option>4eme A</option>
-<option>6eme A</option>
-<option>5eme A</option>
-</select>
-<p style="font-weight:800;color:#0b2a5b">
-COLLEZ ICI EN BLOC - Tableau vierge :
-</p>
-<div id="zoneColleExcel"
-style="background:#fff;border:2px solid #0b2a5b;
-border-radius:14px;overflow:auto;max-height:300px">
-<table style="margin:0">
-<thead><tr>
-<th style="width:60px">N Ordre</th>
+<table>
+<thead>
+<tr>
+<th>N</th>
 <th>Matricule</th>
-<th>Nom et Prenom</th>
-<th style="width:70px">Sexe</th>
-</tr></thead>
+<th>Nom et Prenoms</th>
+<th>Sexe</th>
+</tr>
+</thead>
 <tbody id="grilleColle">
-<tr><td>1</td>
-<td contenteditable="true"></td>
-<td contenteditable="true"
-style="text-align:left"></td>
-<td contenteditable="true"></td></tr>
-<tr><td>2</td>
-<td contenteditable="true"></td>
-<td contenteditable="true"
-style="text-align:left"></td>
-<td contenteditable="true"></td></tr>
-<tr><td>3</td>
-<td contenteditable="true"></td>
-<td contenteditable="true"
-style="text-align:left"></td>
-<td contenteditable="true"></td></tr>
-<tr><td>4</td>
-<td contenteditable="true"></td>
-<td contenteditable="true"
-style="text-align:left"></td>
-<td contenteditable="true"></td></tr>
-<tr><td>5</td>
-<td contenteditable="true"></td>
-<td contenteditable="true"
-style="text-align:left"></td>
-<td contenteditable="true"></td></tr>
-</tbody></table>
-</div>
-<p style="font-size:12px">
-Vous pouvez coller 140 noms d'un coup.
-Vous pouvez aussi taper dans les cases.
-</p>
-<textarea id="texteListeComplete"
-style="display:none"></textarea>
-<p><b id="compteurColle">0 eleve detecte</b></p>
-<table><thead><tr>
-<th>N Ordre</th><th>Matricule</th>
-<th>Nom et Prenom</th><th>Sexe</th>
-</tr></thead>
-<tbody id="apercuColle">
-<tr><td colspan="4">
-<i>Collez, l'apercu apparait ici tout seul</i>
-</td></tr>
-</tbody></table>
-<div class="flex">
-<button type="button" class="btn btn-green"
-id="btnEnregistrerListeComplete">
-ENREGISTRER TOUTE LA LISTE - 1 CLIC
+</tbody>
+</table>
+<textarea
+id="texteListeComplete"
+class="hidden">
+</textarea>
+<button
+id="btnEnregistrer"
+class="btn btn-green"
+type="button">
+Enregistrer la liste
 </button>
-<button type="button" class="btn btn-gray"
-id="btnEffacerColle">EFFACER</button>
 </div>
-</div>
-
 <div class="card">
-<h2>Recherche + Classes Separees</h2>
-<label>Rechercher un eleve :</label>
-<input type="text" id="recherche"
-placeholder="Tapez le nom...">
-<label>Filtre classe :</label>
+<h2>
+2. Choisir une classe
+</h2>
+<div
+id="boutonsClasses"
+style="display:flex;flex-wrap:wrap;gap:8px">
+</div>
+<label>
+Ou choisir ici
+</label>
 <select id="filtreClasse">
-<option value="Toutes">Toutes</option>
-<option>2nde A</option>
-<option>2nde B</option>
-<option>1ere A</option>
-<option>Tle A</option>
-<option>3eme A</option>
-<option>4eme A</option>
-<option>6eme A</option>
-<option>5eme A</option>
+<option value="Toutes">
+Toutes les classes
+</option>
+<option value="2nde A">
+2nde A
+</option>
+<option value="2nde B">
+2nde B
+</option>
+<option value="1ere A">
+1ere A
+</option>
+<option value="Tle A">
+Tle A
+</option>
+<option value="3eme A">
+3eme A
+</option>
+<option value="4eme A">
+4eme A
+</option>
+<option value="6eme A">
+6eme A
+</option>
+<option value="5eme A">
+5eme A
+</option>
 </select>
-<p style="font-weight:800;font-size:13px">
-Appuyez sur votre classe,
-vous voyez SEULEMENT ses eleves :
+<p>
+Classe affichee :
+<b id="classeAfficheeTexte">
+2nde A
+</b>
 </p>
-<div id="boutonsClasses"
-style="display:flex;flex-wrap:wrap;gap:6px"></div>
-<p style="font-size:12px">
-Classe affichee : <b id="classeAfficheeTexte">
-2nde A</b> - <b id="nbEleves"></b>
-</p>
-</div>
-
-<div class="card">
-<h2>Liste des Eleves - <span id="titreClasse">
-2nde A</span></h2>
-<p style="font-size:12px">
-Cliquez sur le nom pour ouvrir la fiche.
-Cliquez sur une case pour corriger.
+<label>
+Rechercher un eleve
+</label>
+<input
+id="recherche"
+placeholder="Tapez un nom...">
+</div><div class="card">
+<h2>
+3. Liste des eleves
+</h2>
+<p id="nbEleves">
+0 eleve(s) affiches
 </p>
 <div style="overflow:auto">
-<table><thead><tr>
-<th>N</th><th>Photo</th><th>Nom et Prenom</th>
-<th>Matricule</th><th>Sexe</th><th>Parent</th>
-<th>Tel</th><th>Classe</th>
-<th>Just</th><th>Non Just</th>
-<th>Heures</th><th>Fiche</th>
-</tr></thead>
-<tbody id="tbodyListeExcel"></tbody></table>
+<table>
+<thead>
+<tr>
+<th>N</th>
+<th>Matricule</th>
+<th>Nom et Prenoms</th>
+<th>Sexe</th>
+<th>Classe</th>
+<th>Just</th>
+<th>Non Just</th>
+<th>Heures</th>
+</tr>
+</thead>
+<tbody id="listeEleves">
+</tbody>
+</table>
 </div>
+<button
+id="btnExporter"
+class="btn btn-blue"
+type="button">
+Exporter en Excel (CSV)
+</button>
 </div>
-
 <div class="card">
-<h2>Alertes</h2>
-<div id="alertes"></div>
+<h2>
+4. Rappel automatique
+</h2>
+<p>
+Seuil avertissement :
+<b>1 absence justifiee</b>
+</p>
+<p>
+Seuil convocation :
+<b>5 absences au total</b>
+</p>
+<p
+id="texteRappelAuto"
+class="badge">
+Aucun rappel. Tout va bien.
+</p>
+<button
+id="btnGenerer"
+class="btn btn-orange"
+type="button">
+Generer le rappel
+</button>
+<div
+id="blocRappel"
+style="white-space:pre-wrap;font-size:13px;margin-top:10px">
 </div>
-
+</div>
 <div class="card">
-<h2>Bilan - Points Retires</h2>
-<label>Valeur d'un point retire :</label>
-<input type="number" id="valeurPoint" value="2">
-<button type="button" class="btn btn-blue"
-id="btnCalculer">Calculer le bilan</button>
-<div style="overflow:auto">
-<table><thead><tr>
-<th>N</th><th>Photo</th><th>Matricule</th>
-<th>Nom</th><th>Sexe</th><th>Classe</th>
-<th>Just</th><th>Non Just</th><th>Heures</th>
-<th>Motif principal</th><th>Prof / Matiere</th>
-<th>Points</th><th>Decision</th>
-</tr></thead>
-<tbody id="tbodyBilan"></tbody></table>
-</div>
-<button type="button" class="btn btn-gray"
-id="btnImprimer">Imprimer le bilan</button>
-</div>
-
-<div class="card">
-<h2>Convocations Parents</h2>
-<div id="listeConvocations"></div>
-  </div><div class="card" style="border:2px solid #2563eb">
-<h2>Notifications + Rappels Automatiques</h2>
+<h2>
+5. Archive de l annee
+- Verrouillage par code
+</h2>
 <p style="font-size:13px">
-1. Ouvrez l'outil le matin, le rappel s'affiche tout seul.
-<br>2. Appuyez sur le bouton, WhatsApp s'ouvre,
-vous appuyez sur Envoyer.
+Le conseiller verrouille
+l annee precedente.
+Personne ne peut la modifier.
+Seul le code special
+peut deverrouiller.
 </p>
-<p><b id="texteRappelAuto">
-Aucun rappel pour le moment.
-</b></p>
-<label>Numero WhatsApp Educateur 1 :</label>
-<input type="text" id="telEduc1"
-placeholder="Ex : 70123456" value="70123456">
-<label>Numero WhatsApp Educateur 2 :</label>
-<input type="text" id="telEduc2"
-placeholder="Ex : 75756672" value="75756672">
+<label>
+Code de verrouillage
+</label>
+<input
+id="codeVerrou"
+type="password"
+placeholder="Entrez le code">
 <div class="flex">
-<button type="button" class="btn btn-orange"
-id="btnNotifEquipe">
-ENVOYER RAPPEL A TOUTE L'EQUIPE
+<button
+id="btnVerrouiller"
+class="btn btn-red"
+type="button">
+Verrouiller annee
+precedente
 </button>
-<button type="button" class="btn btn-blue"
-id="btnAutoriserNotif">
-AUTORISER NOTIFICATIONS
+<button
+id="btnDeverrouiller"
+class="btn btn-green"
+type="button">
+Deverrouiller
+avec code
 </button>
 </div>
-<button type="button" class="btn btn-green"
-id="btnRappelParents">
-ENVOYER RAPPEL A TOUS LES PARENTS A CONVOQUER
+<label>
+Changer mon code special
+</label>
+<input
+id="nouveauCode"
+type="password"
+placeholder="Nouveau code">
+<button
+id="btnChangerCode"
+class="btn btn-gold"
+type="button">
+Changer mon code
 </button>
-<p style="font-size:12px">
-Astuce : Mettez une alarme a 7h00 :
-Ouvrir outil Hounde + Envoyer rappel.
-En 1 minute, toute l'equipe est informee.
+<p
+id="etatVerrou"
+class="badge">
+Annee actuelle : ouverte
+</p>
+</div><div class="card no-print">
+<h2>
+6. Parametres
+</h2>
+<label>
+Changer le logo
+</label>
+<input
+id="logoInput"
+type="file"
+accept="image/*">
+<button
+id="btnImprimer"
+class="btn btn-gray"
+type="button">
+Imprimer la liste
+</button>
+<button
+id="btnEffacerTout"
+class="btn btn-red"
+type="button">
+Effacer toutes les donnees
+</button>
+</div>
+<p style="text-align:center;font-size:12px">
+Lycee Regional de Hounde
+- Outil du Conseiller
 </p>
 </div>
-
-<div class="card">
-<h2>Eleves Expulses / Abandon</h2>
-<h3>Expulses :</h3>
-<div id="listeExpulses"></div>
-<h3>Abandon :</h3>
-<div id="listeAbandon"></div>
-</div>
-
-<div class="card">
-<h2>Archive Annee - Conseiller Seulement</h2>
-<p id="txtArchive" style="font-size:12px">
-Seul le Conseiller peut archiver.
-</p>
-<p id="etatEmpreinte">Empreinte : Non enregistree</p>
-<label>Code Archive :</label>
-<input type="password" id="codeArchive"
-placeholder="ARCHIVE2026">
-<div class="flex">
-<button type="button" class="btn btn-gold"
-id="btnCreerEmpreinte">Enregistrer empreinte</button>
-<button type="button" class="btn btn-blue"
-id="btnDeverrouiller">Deverrouiller archive</button>
-</div>
-<button type="button" class="btn btn-orange"
-id="btnArchiver" style="display:none">
-ARCHIVER LE TRAVAIL
-</button>
-<div id="listeArchives"></div>
-</div>
-
-</div>
-
-<!-- MODAL FICHE -->
-<div id="modalFiche" class="modal hidden">
-<div class="modal-box">
-<h2 id="ficheTitre">FICHE</h2>
-<div style="text-align:center">
-<img id="fichePhoto"
-style="width:130px;height:130px;
-object-fit:cover;border-radius:50%;
-border:3px solid #2563eb"
-src="" alt="Photo">
-</div>
-<p style="text-align:center;font-weight:800"
-id="ficheNom"></p>
-<p style="text-align:center" id="ficheInfos"></p>
-<p style="text-align:center"
-id="ficheMatriculeSexe"></p>
-<div id="ficheAbsences"></div>
-<hr>
-<label>Date absence :</label>
-<input type="date" id="ficheDate">
-<label>Matiere :</label>
-<select id="ficheMatiereSelect">
-<option>Maths</option>
-<option>Francais</option>
-<option>Anglais</option>
-<option>Histoire</option>
-<option>SVT</option>
-<option>Physique</option>
-<option>EPS</option>
-</select>
-<input type="text" id="ficheMatiere" readonly>
-<p>Prof : <b id="ficheProfAffiche"></b>
-- Matiere : <b id="ficheMatiereAffiche"></b></p>
-<p>Heures cochees :</p>
-<div id="ficheHoraires">
-<label><input type="checkbox" value="7h-8h"
-style="width:auto"> 7h-8h</label>
-<label><input type="checkbox" value="8h-9h"
-style="width:auto"> 8h-9h</label>
-<label><input type="checkbox" value="9h-10h"
-style="width:auto"> 9h-10h</label>
-<label><input type="checkbox" value="10h-11h"
-style="width:auto"> 10h-11h</label>
-<label><input type="checkbox" value="11h-12h"
-style="width:auto"> 11h-12h</label>
-</div>
-<label>Heure manuelle :</label>
-<input type="text" id="ficheHeure"
-placeholder="Ex : 7h-9h">
-<label>Motif :</label>
-<input type="text" id="ficheMotif"
-placeholder="Sans motif">
-<label>Raison :</label>
-<input type="text" id="ficheRaison"
-placeholder="Absent">
-<label>Type :</label>
-<select id="ficheType">
-<option value="nonjust">Non Justifiee</option>
-<option value="just">Justifiee</option>
-</select>
-<button type="button" class="btn btn-green"
-id="btnAjoutAbsence">Ajouter cette absence</button>
-<div class="flex">
-<button type="button" class="btn btn-orange"
-id="btnExpulser">Expulser</button>
-<button type="button" class="btn btn-gray"
-id="btnAbandon">Abandon</button>
-<button type="button" class="btn btn-red"
-id="btnSupprimerEleve">Supprimer</button>
-</div>
-<button type="button" class="btn btn-blue"
-id="btnFermerFiche">Fermer la fiche</button>
-<p style="font-size:12px;text-align:center">
-Vu par : <b id="vuPar"></b>
-</p>
-</div>
-</div>
-</div><script>
+<script>
 let eleves = [];
 let profs = [];
-let absAuj = [];
 let seuils = {};
 seuils.avert = 1;
 seuils.tot = 5;
 let anneeSel = '2026-2027';
-let classeFiltre = '2nde A';
-
+let codeSpecial = '2026';
+let anneeVerrouillee = false;
 function $ (id) {
-return document.getElementById(id);
+return document
+.getElementById(id);
 }
 function sauver() {
 localStorage.setItem(
@@ -723,22 +488,30 @@ localStorage.setItem(
 JSON.stringify(eleves)
 );
 localStorage.setItem(
-'LRH_profs',
-JSON.stringify(profs)
+'LRH_code',
+codeSpecial
+);
+localStorage.setItem(
+'LRH_verrou',
+anneeVerrouillee ?
+'oui' : 'non'
 );
 }
 function charger() {
-let e = localStorage.getItem(
-'LRH_eleves'
-);
+let e = localStorage
+.getItem('LRH_eleves');
 if (e) {
 eleves = JSON.parse(e);
 }
-let p = localStorage.getItem(
-'LRH_profs'
-);
-if (p) {
-profs = JSON.parse(p);
+let c = localStorage
+.getItem('LRH_code');
+if (c) {
+codeSpecial = c;
+}
+let v = localStorage
+.getItem('LRH_verrou');
+if (v === 'oui') {
+anneeVerrouillee = true;
 }
 }
 function auj() {
@@ -747,10 +520,14 @@ return d.toLocaleDateString(
 'fr-FR'
 );
 }
+if ($('dateJour')) {
 $('dateJour').textContent =
 'Date : ' + auj();
+}
+if ($('anneeLabel')) {
 $('anneeLabel').textContent =
-anneeSel;function calculerHeures(e) {
+anneeSel;
+}function calculerHeures(e) {
 let t = e.just + e.nonjust;
 return t * 2;
 }
@@ -768,7 +545,8 @@ let classes = [
 '5eme A'
 ];
 div.innerHTML = '';
-classes.forEach(function(c) {
+classes.forEach(
+function(c) {
 let b = document.createElement(
 'button'
 );
@@ -799,12 +577,8 @@ majBoutonsClasses();
 }
 );
 div.appendChild(b);
-});
-let txt = $('classeAfficheeTexte');
-if (txt) {
-txt.textContent =
-$('filtreClasse').value;
 }
+);
 }
 function texteRappel() {
 let urg = eleves.filter(
@@ -825,22 +599,22 @@ e.just >= seuils.avert;
 let t = '';
 if (urg.length) {
 t += 'Convocations : ' +
-urg.length +
-' - ' +
-urg.map(function(e) {
+urg.length + ' - ' +
+urg.map(
+function(e) {
 return e.nom +
 ' (' + e.classe + ')';
-}).join(', ') +
-'. ';
+}
+).join(', ') + '. ';
 }
 if (av.length) {
 t += 'A avertir : ' +
-av.length +
-' - ' +
-av.map(function(e) {
+av.length + ' - ' +
+av.map(
+function(e) {
 return e.nom;
-}).join(', ') +
-'.';
+}
+).join(', ') + '.';
 }
 if (!t) {
 t = 'Aucun rappel. Tout va bien.';
@@ -863,8 +637,7 @@ function(e) {
 let ok = true;
 if (f) {
 if (f.value !== 'Toutes') {
-ok = e.classe ===
-f.value;
+ok = e.classe === f.value;
 }
 }
 if (q) {
@@ -876,7 +649,8 @@ return ok;
 }
 );
 tbody.innerHTML = '';
-liste.forEach(function(e, i) {
+liste.forEach(
+function(e, i) {
 let tr = document.createElement(
 'tr'
 );
@@ -893,7 +667,8 @@ e.nom + '</td>' +
 calculerHeures(e) +
 ' h</td>';
 tbody.appendChild(tr);
-});
+}
+);
 let nb = $('nbEleves');
 if (nb) {
 nb.textContent =
@@ -933,9 +708,11 @@ let grille = $('grilleColle');
 if (!grille) return;
 let lignes = texte.split(
 /\r?\n/
-).filter(function(x) {
+).filter(
+function(x) {
 return x.trim() !== '';
-});
+}
+);
 grille.innerHTML = '';
 lignes.forEach(
 function(l, idx) {
@@ -956,10 +733,6 @@ p.sexe + '</td>';
 grille.appendChild(tr);
 }
 );
-let cache = $('texteListeComplete');
-if (cache) {
-cache.value = texte;
-}
 }
 let zone = $('zoneColleExcel');
 if (zone) {
@@ -977,17 +750,32 @@ remplirGrille(txt);
 }
 }
 );
+zone.addEventListener(
+'input',
+function() {
+remplirGrille(
+zone.value
+);
 }
-let btnEnr = $('btnEnregistrer');
+);
+}let btnEnr = $('btnEnregistrer');
 if (btnEnr) {
 btnEnr.addEventListener(
 'click',
 function() {
+if (anneeVerrouillee) {
+alert(
+'Annee verrouillee. ' +
+'Deverrouillez avec ' +
+'le code special.'
+);
+return;
+}
 let grille = $('grilleColle');
-let classe = $('nouvelleClasse')
-.value;
-let annee = $('nouvelleAnnee')
-.value;
+let classe =
+$('nouvelleClasse').value;
+let annee =
+$('nouvelleAnnee').value;
 let lignes = [];
 if (grille) {
 let trs = grille
@@ -1042,7 +830,83 @@ lignes.length +
 }
 );
 }
-let btnGen = $('btnGenerer');
+function majEtatVerrou() {
+let z = $('etatVerrou');
+if (!z) return;
+if (anneeVerrouillee) {
+z.textContent =
+'Annee precedente : VERROUILLEE';
+z.style.background = '#fee2e2';
+} else {
+z.textContent =
+'Annee actuelle : ouverte';
+z.style.background = '#dcfce7';
+}
+}
+let btnV = $('btnVerrouiller');
+if (btnV) {
+btnV.addEventListener(
+'click',
+function() {
+let code = $('codeVerrou')
+.value.trim();
+if (code !== codeSpecial) {
+alert('Code incorrect');
+return;
+}
+anneeVerrouillee = true;
+sauver();
+majEtatVerrou();
+alert('Annee verrouillee');
+}
+);
+}
+let btnD = $('btnDeverrouiller');
+if (btnD) {
+btnD.addEventListener(
+'click',
+function() {
+let code = $('codeVerrou')
+.value.trim();
+if (code !== codeSpecial) {
+alert('Code incorrect');
+return;
+}
+anneeVerrouillee = false;
+sauver();
+majEtatVerrou();
+alert('Annee deverrouillee');
+}
+);
+}
+let btnC = $('btnChangerCode');
+if (btnC) {
+btnC.addEventListener(
+'click',
+function() {
+let ancien = $('codeVerrou')
+.value.trim();
+let nouv = $('nouveauCode')
+.value.trim();
+if (ancien !== codeSpecial) {
+alert(
+'Ancien code incorrect'
+);
+return;
+}
+if (!nouv) {
+alert('Tapez nouveau code');
+return;
+}
+codeSpecial = nouv;
+sauver();
+alert(
+'Code change. Nouveau code : ' +
+nouv
+);
+}
+);
+  }let btnGen = $('btnGenerer');
 if (btnGen) {
 btnGen.addEventListener(
 'click',
@@ -1087,7 +951,79 @@ a.click();
 }
 );
 }
+let btnImp = $('btnImprimer');
+if (btnImp) {
+btnImp.addEventListener(
+'click',
+function() {
+window.print();
+}
+);
+}
+let btnEff = $('btnEffacerTout');
+if (btnEff) {
+btnEff.addEventListener(
+'click',
+function() {
+if (anneeVerrouillee) {
+alert(
+'Annee verrouillee. ' +
+'Deverrouillez d abord.'
+);
+return;
+}
+if (!confirm(
+'Effacer tout ?'
+)) return;
+eleves = [];
+sauver();
+afficher();
+majBoutonsClasses();
+}
+);
+}
+let inpLogo = $('logoInput');
+if (inpLogo) {
+inpLogo.addEventListener(
+'change',
+function(ev) {
+let f = ev.target.files[0];
+if (!f) return;
+let r = new FileReader();
+r.onload = function(e) {
+let img = $('logoImg');
+if (img) {
+img.src = e.target.result;
+}
+};
+r.readAsDataURL(f);
+}
+);
+}
+let fClasse = $('filtreClasse');
+if (fClasse) {
+fClasse.addEventListener(
+'change',
+function() {
+$('classeAfficheeTexte')
+.textContent =
+fClasse.value;
+afficher();
+majBoutonsClasses();
+}
+);
+}
+let rech = $('recherche');
+if (rech) {
+rech.addEventListener(
+'input',
+function() {
+afficher();
+}
+);
+}
 charger();
+majEtatVerrou();
 majBoutonsClasses();
 afficher();
 </script>
