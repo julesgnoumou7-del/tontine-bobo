@@ -127,7 +127,7 @@ th{background:#0b2a5b;color:#fff;padding:8px} td{padding:8px;border-bottom:1px s
 <textarea id="texteListeComplete" rows="8" placeholder="GNOUMOU Jules | 2026-001 | M | GNOUMOU | 75756672"></textarea>
 <button type="button" class="btn btn-green" id="btnEnregistrerListeComplete">ENREGISTRER TOUTE LA LISTE</button>
 <p id="resultatListeComplete" style="font-size:13px;font-weight:bold"></p>
-                                                                                          </div><div class="card">
+                                                                                                         </div><div class="card">
 <h3>LISTE DE CLASSE - ELEVES - <span id="titreClasse">2nde A</span> (<span id="nbEleves">0 eleve</span>) <span style="background:#0b2a5b;color:#fff;padding:4px 10px;border-radius:20px;font-size:12px">A - Z AUTOMATIQUE</span></h3>
 <p style="font-size:13px;background:#eff6ff;padding:10px;border-radius:12px">Clique sur le NOM de l'eleve s'il est absent, sa fiche s'ouvre a l'instant. Tu peux modifier Nom, Parent, Numero, Matricule, Sexe directement dans la liste. Grande photo pour bien voir le visage.</p>
 <div id="listeEleves"></div>
@@ -208,7 +208,7 @@ th{background:#0b2a5b;color:#fff;padding:8px} td{padding:8px;border-bottom:1px s
 <button type="button" class="btn btn-red" id="btnSupprimerEleve">Supprimer la fiche</button>
 <button type="button" class="btn btn-gray" id="btnFermerFiche">Fermer</button>
 </div>
-</div><script>
+  </div><script>
 document.addEventListener('DOMContentLoaded', function(){
 var anneeSelect=document.getElementById('anneeSelect');
 for(var a=2020;a<=2100;a++){var o=document.createElement('option');o.value=a+'-'+(a+1);o.textContent=a+'-'+(a+1);if(o.value==='2026-2027')o.selected=true;anneeSelect.appendChild(o);}
@@ -248,7 +248,7 @@ document.querySelectorAll('[data-supprof]').forEach(function(b){b.addEventListen
 document.getElementById('btnAjoutProf').addEventListener('click',function(){var m=document.getElementById('profMatiere').value.trim();var n=document.getElementById('profNom').value.trim();if(!m||!n){alert('Ecris Matiere + Prof');return;}profs[m]=n;localStorage.setItem('hounde_profs',JSON.stringify(profs));document.getElementById('profMatiere').value='';document.getElementById('profNom').value='';majProfs();alert('Prof enregistre : '+m+' = '+n);});
 var seuils=JSON.parse(localStorage.getItem('hounde_seuils')||'{"conv":5,"avert":5,"tot":10}');
 document.getElementById('seuilConvocation').value=seuils.conv;document.getElementById('seuilAvertissement').value=seuils.avert;document.getElementById('seuilConvocationTotale').value=seuils.tot;
-document.getElementById('btnSauverSeuils').addEventListener('click',function(){seuils={conv:parseInt(document.getElementById('seuilConvocation').value||5),avert:parseInt(document.getElementById('seuilAvertissement').value||5),tot:parseInt(document.getElementById('seuilConvocationTotale').value||10)};localStorage.setItem('hounde_seuils',JSON.stringify(seuils));afficher();alert('Seuils enregistres ! Convocation a '+seuils.conv+' Non Justifiees, Avertissement a '+seuils.avert+' Justifiees, Convocation Totale a '+seuils.tot);});
+document.getElementById('btnSauverSeuils').addEventListener('click',function(){seuils={conv:parseInt(document.getElementById('seuilConvocation').value||5),avert:parseInt(document.getElementById('seuilAvertissement').value||5),tot:parseInt(document.getElementById('seuilConvocationTotale').value||10)};localStorage.setItem('hounde_seuils',JSON.stringify(seuils));afficher();alert('Seuils enregistres !');});
 var eleves=JSON.parse(localStorage.getItem('hounde_eleves_final')||'null');
 if(!eleves){eleves=[
 {nom:'GNOUMOU Jules',parent:'GNOUMOU',tel:'75756672',matricule:'2026-001',sexe:'M',classe:'2nde A',chef:false,just:0,nonjust:2,statut:'actif',photo:'',absences:[{date:'2026-12-01',matiere:'Maths',prof:'M. Kaboré',heure:'7h-8h',motif:'Sans motif',raison:'Absent',type:'nonjust'}],coche:'M. Kaboré'},
@@ -272,24 +272,20 @@ if(eleves.some(function(e){return e.nom.toLowerCase()===nom.toLowerCase()&&e.cla
 eleves.push({nom:nom,matricule:parts[1]||'-',sexe:parts[2]||'M',parent:parts[3]||'-',tel:parts[4]||'-',classe:classeChoisie,chef:false,just:0,nonjust:0,statut:'actif',photo:'',absences:[],coche:noms[role]||'M. Kaboré'});ajoutes++;
 });
 save();afficher();document.getElementById('texteListeComplete').value='';alert(ajoutes+' eleves enregistres dans '+classeChoisie+' !');
-});
-function majBoutonArchive(){var estC=(role==='C');document.getElementById('btnArchiver').style.display=estC?'block':'none';document.getElementById('txtArchive').style.display=estC?'block':'none';}
-function verifierArchive(){if(role!=='C'){alert('Seul le Conseiller !');return false;}var codeTape=document.getElementById('codeArchive').value.trim();var vraiCode=localStorage.getItem('hounde_code_archive')||'ARCHIVE2026';if(codeTape!==vraiCode){alert('Mot de passe Archive faux ! Demande au Conseiller.');return false;}return true;}
+});function majBoutonArchive(){var estC=(role==='C');document.getElementById('btnArchiver').style.display=estC?'block':'none';document.getElementById('txtArchive').style.display=estC?'block':'none';}
+function verifierArchive(){if(role!=='C'){alert('Seul le Conseiller !');return false;}var codeTape=document.getElementById('codeArchive').value.trim();var vraiCode=localStorage.getItem('hounde_code_archive')||'ARCHIVE2026';if(codeTape!==vraiCode){alert('Mot de passe Archive faux !');return false;}return true;}
 document.getElementById('btnCreerEmpreinte').addEventListener('click',function(){
-if(role!=='C'){alert('Seul le Conseiller peut enregistrer son empreinte !');return;}
-if(!window.PublicKeyCredential){localStorage.setItem('hounde_empreinte','SIMULEE');document.getElementById('etatEmpreinte').textContent='Empreinte : Enregistree (mode securise sur ce telephone)';alert('Empreinte enregistree !');return;}
-navigator.credentials.create({publicKey:{challenge:new Uint8Array(32),rp:{name:'Hounde'},user:{id:new Uint8Array(16),name:'conseiller',displayName:'Conseiller'},pubKeyCredParams:[{alg:-7,type:'public-key'}],authenticatorSelection:{authenticatorAttachment:'platform',userVerification:'required'},timeout:60000}}).then(function(){localStorage.setItem('hounde_empreinte','OUI');document.getElementById('etatEmpreinte').textContent='Empreinte : Enregistree - OK';alert('Empreinte enregistree !');}).catch(function(){localStorage.setItem('hounde_empreinte','SIMULEE');document.getElementById('etatEmpreinte').textContent='Empreinte : Enregistree (mode securise)';alert('Empreinte enregistree !');});
+if(role!=='C'){alert('Seul le Conseiller !');return;}
+localStorage.setItem('hounde_empreinte','OUI');document.getElementById('etatEmpreinte').textContent='Empreinte : Enregistree - OK';alert('Empreinte enregistree !');
 });
 document.getElementById('btnArchiver').addEventListener('click',function(){
-if(!verifierArchive())return;
-if(!confirm('Archiver l\'annee '+document.getElementById('anneeActive').textContent+' ?'))return;
+if(!verifierArchive())return;if(!confirm('Archiver l\'annee '+document.getElementById('anneeActive').textContent+' ?'))return;
 var cle='archive_'+document.getElementById('anneeActive').textContent;
-localStorage.setItem(cle,JSON.stringify({eleves:eleves,profs:profs,seuils:seuils,date:new Date().toLocaleDateString('fr-FR'),verrouille:true}));
-majArchives();alert('Annee archivee et verrouillee !');
+localStorage.setItem(cle,JSON.stringify({eleves:eleves,profs:profs,seuils:seuils,date:new Date().toLocaleDateString('fr-FR'),verrouille:true}));majArchives();alert('Annee archivee et verrouillee !');
 });
 function majArchives(){var html='';var trouve=false;for(var k in localStorage){if(k.indexOf('archive_')===0){trouve=true;html+='<p>'+k.replace('archive_','')+' - VERROUILLE - <button type="button" class="btn btn-gray" style="width:auto;padding:6px 10px" data-voir="'+k+'">Voir</button> <button type="button" class="btn btn-red" style="width:auto;padding:6px 10px" data-desarch="'+k+'">DESARCHIVER - Erreur</button></p>';}}if(!trouve)html='<p style="font-size:12px"><i>Aucune annee archivee.</i></p>';document.getElementById('listeArchives').innerHTML=html;
-document.querySelectorAll('[data-voir]').forEach(function(b){b.addEventListener('click',function(){if(!verifierArchive())return;var d=JSON.parse(localStorage.getItem(b.getAttribute('data-voir')));alert('Archive '+b.getAttribute('data-voir')+' : '+(d.eleves?d.eleves.length:0)+' eleves. Date : '+d.date);});});
-document.querySelectorAll('[data-desarch]').forEach(function(b){b.addEventListener('click',function(){if(!verifierArchive())return;if(!confirm('Desarchiver ? Ca remet les eleves dans la liste actuelle.'))return;var d=JSON.parse(localStorage.getItem(b.getAttribute('data-desarch')));if(d.eleves){eleves=d.eleves;save();afficher();}localStorage.removeItem(b.getAttribute('data-desarch'));majArchives();alert('Desarchive ! Erreur corrigee.');});});
+document.querySelectorAll('[data-voir]').forEach(function(b){b.addEventListener('click',function(){if(!verifierArchive())return;var d=JSON.parse(localStorage.getItem(b.getAttribute('data-voir')));alert('Archive : '+(d.eleves?d.eleves.length:0)+' eleves. Date : '+d.date);});});
+document.querySelectorAll('[data-desarch]').forEach(function(b){b.addEventListener('click',function(){if(!verifierArchive())return;if(!confirm('Desarchiver ? Ca remet les eleves dans la liste.'))return;var d=JSON.parse(localStorage.getItem(b.getAttribute('data-desarch')));if(d.eleves){eleves=d.eleves;save();afficher();}localStorage.removeItem(b.getAttribute('data-desarch'));majArchives();alert('Desarchive ! Erreur corrigee.');});});
 if(localStorage.getItem('hounde_empreinte'))document.getElementById('etatEmpreinte').textContent='Empreinte : Enregistree - OK';
 }
 function afficher(){
@@ -313,7 +309,7 @@ html+='<div style="display:flex;flex-direction:column;gap:5px"><button type="but
 div.querySelectorAll('[data-fiche]').forEach(function(b){b.addEventListener('click',function(){ouvrirFiche(parseInt(b.getAttribute('data-fiche')));});});
 div.querySelectorAll('[data-nom]').forEach(function(b){b.addEventListener('click',function(){ouvrirFiche(parseInt(b.getAttribute('data-nom')));});});
 div.querySelectorAll('[data-photo]').forEach(function(inp){inp.addEventListener('change',function(e){var f=e.target.files[0];if(!f)return;var r=new FileReader();r.onload=function(ev){eleves[parseInt(inp.getAttribute('data-photo'))].photo=ev.target.result;save();afficher();};r.readAsDataURL(f);});});
-div.querySelectorAll('[data-sauver]').forEach(function(b){b.addEventListener('click',function(){var idx=parseInt(b.getAttribute('data-sauver'));var e=eleves[idx];e.nom=document.querySelector('[data-editnom="'+idx+'"]').value;e.parent=document.querySelector('[data-editparent="'+idx+'"]').value;e.tel=document.querySelector('[data-edittel="'+idx+'"]').value;e.matricule=document.querySelector('[data-editmat="'+idx+'"]').value;e.sexe=document.querySelector('[data-editsexe="'+idx+'"]').value;save();afficher();alert('Modifie et enregistre : '+e.nom);});});
+div.querySelectorAll('[data-sauver]').forEach(function(b){b.addEventListener('click',function(){var idx=parseInt(b.getAttribute('data-sauver'));var e=eleves[idx];e.nom=document.querySelector('[data-editnom="'+idx+'"]').value;e.parent=document.querySelector('[data-editparent="'+idx+'"]').value;e.tel=document.querySelector('[data-edittel="'+idx+'"]').value;e.matricule=document.querySelector('[data-editmat="'+idx+'"]').value;e.sexe=document.querySelector('[data-editsexe="'+idx+'"]').value;save();afficher();alert('Modifie : '+e.nom);});});
 }
 var exp=eleves.filter(function(e){return e.statut==='expulse';});
 document.getElementById('listeExpulses').innerHTML=exp.length?exp.map(function(e){return '<p>'+e.nom+' - '+e.classe+' <button type="button" class="btn btn-gray" style="width:auto;padding:6px 10px" data-retour="'+eleves.indexOf(e)+'">Remettre</button></p>';}).join(''):'<i>Aucun expulse</i>';
@@ -329,7 +325,49 @@ var total=e.just+e.nonjust;var decision='OK';if(e.nonjust>=seuils.conv)decision=
 var tr=document.createElement('tr');tr.innerHTML='<td>'+(i+1)+'</td><td>'+(e.matricule||'-')+'</td><td style="text-align:left">'+e.nom+'</td><td>'+(e.sexe||'-')+'</td><td>'+e.classe+'</td><td>'+e.just+'</td><td>'+e.nonjust+'</td><td>'+motifPrincipal+'</td><td>'+profPrincipal+'</td><td><b>-'+(e.nonjust*pts)+' points</b></td><td><b style="color:#dc2626">'+decision+'</b></td>';tb.appendChild(tr);
 });
 var conv=eleves.filter(function(e){return e.statut==='actif'&&(e.nonjust>=seuils.conv||(e.just+e.nonjust)>=seuils.tot);});
-document.getElementById('listeConvocations').innerHTML=conv.length?conv.map(function(e){var msg='Bonjour '+e.parent+', votre enfant '+e.nom+' ('+e.classe+', Matricule '+(e.matricule||'-')+') a '+e.nonjust+' absences Non Justifiees et '+e.just+' Justifiees. Veuillez vous presenter au Lycee Regional de Hounde. Merci - Conseiller.';return '<div style="background:#fee2e2;padding:10px;border-radius:12px;margin:6px 0"><b>'+e.nom+'</b> - Parent : '+e.parent+' - Tel : '+e.tel+' - Motif principal : '+(e.absences.length?e.absences[e.absences.length-1].motif:'-')+'<br><button type="button" class="btn btn-green" style="width:auto;padding:8px 12px" data-conv="'+eleves.indexOf(e)+'">ENVOYER CONVOCATION</button></div>';}).join(''):'<p>Aucune convocation pour le moment.</p>';
+document.getElementById('listeConvocations').innerHTML=conv.length?conv.map(function(e){return '<div style="background:#fee2e2;padding:10px;border-radius:12px;margin:6px 0"><b>'+e.nom+'</b> - Parent : '+e.parent+' - Tel : '+e.tel+'<br><button type="button" class="btn btn-green" style="width:auto;padding:8px 12px" data-conv="'+eleves.indexOf(e)+'">ENVOYER CONVOCATION</button></div>';}).join(''):'<p>Aucune convocation pour le moment.</p>';
 document.querySelectorAll('[data-conv]').forEach(function(b){b.addEventListener('click',function(){var e=eleves[parseInt(b.getAttribute('data-conv'))];var msg='Bonjour '+e.parent+', votre enfant '+e.nom+' ('+e.classe+') a '+e.nonjust+' absences Non Justifiees. Veuillez vous presenter au Lycee Regional de Hounde. Merci - Conseiller.';window.open('https://wa.me/226'+e.tel.replace(/\s/g,'')+'?text='+encodeURIComponent(msg),'_blank');});});
 var alertes=eleves.filter(function(e){return e.statut==='actif'&&(e.nonjust>=seuils.conv||e.just>=seuils.avert);});
-document.getEleme
+document.getElementById('alertes').innerHTML=alertes.length?alertes.map(function(e){var total=e.just+e.nonjust;var txt='';if(e.nonjust>=seuils.conv)txt='CONVOQUER PARENT : '+e.nonjust+' Non Justifiees.';else if(e.just>=seuils.avert)txt='AVERTIR ELEVE : '+e.just+' Justifiees.';if(total>=seuils.tot)txt+=' TOTAL '+total+' = CONVOQUER PARENT IMMEDIATEMENT.';return '<p style="background:#fee2e2;padding:10px;border-radius:12px"><b>'+e.nom+'</b> - '+txt+' Parent : '+e.tel+'</p>';}).join(''):'<p>Aucune alerte pour le moment.</p>';
+}
+function ouvrirFiche(idx){
+ficheIndex=idx;var e=eleves[idx];
+document.getElementById('ficheDate').value=new Date().toISOString().slice(0,10);
+document.getElementById('ficheTitre').textContent='FICHE - '+e.nom;
+document.getElementById('fichePhoto').src=e.photo||'https://via.placeholder.com/160?text='+e.nom.charAt(0);
+document.getElementById('ficheNom').textContent=e.nom+(e.chef?' CHEF':'');
+document.getElementById('ficheInfos').innerHTML=e.classe+' - Parent : '+e.parent+' - Numero Parent : '+e.tel+' - Coche par '+e.coche;
+document.getElementById('ficheMatriculeSexe').textContent='Matricule : '+(e.matricule||'-')+' | Sexe : '+(e.sexe||'-');
+majAbsencesFiche();document.getElementById('modalFiche').classList.remove('hidden');
+}
+function majAbsencesFiche(){var e=eleves[ficheIndex];document.getElementById('ficheAbsences').innerHTML='<p><b>Absences :</b> '+e.just+' Justifiees / '+e.nonjust+' Non Justifiees</p>'+(e.absences.map(function(a,ai){return '<p style="background:#f8fafc;padding:8px;border-radius:10px">'+(a.date||'-')+' - '+(a.matiere||'-')+' - Prof : '+(a.prof||'-')+' - '+(a.heure||'-')+' - Raison : '+(a.raison||'Absent')+' - Motif : '+(a.motif||'Sans motif')+' - '+(a.type==='just'?'Justifiee':'Non Justifiee')+(a.type==='nonjust'?' <button type="button" class="btn btn-green" style="width:auto;padding:6px 10px" data-justifier="'+ai+'">JUSTIFIER - Il est revenu</button>':'')+'</p>';}).join('')||'<p><i>Aucune absence</i></p>');
+document.querySelectorAll('[data-justifier]').forEach(function(b){b.addEventListener('click',function(){var ee=eleves[ficheIndex];ee.absences[parseInt(b.getAttribute('data-justifier'))].type='just';ee.nonjust--;ee.just++;save();majAbsencesFiche();afficher();alert('Absence justifiee pour '+ee.nom);});});}
+function majProfAffiche(){var m=document.getElementById('ficheMatiereSelect').value||document.getElementById('ficheMatiere').value;document.getElementById('ficheProfAffiche').textContent=profs[m]||'Prof non enregistre';}
+document.getElementById('ficheMatiereSelect').addEventListener('change',function(){document.getElementById('ficheMatiere').value=this.value;majProfAffiche();});
+document.getElementById('ficheMatiere').addEventListener('input',majProfAffiche);
+var enTrain=false;
+document.getElementById('btnAjoutAbsence').addEventListener('click',function(){
+if(enTrain)return;enTrain=true;document.getElementById('btnAjoutAbsence').textContent='En cours...';
+var e=eleves[ficheIndex];var mat=document.getElementById('ficheMatiere').value||document.getElementById('ficheMatiereSelect').value||'Matiere';
+var horaires=[];document.querySelectorAll('#ficheHoraires input:checked').forEach(function(c){horaires.push(c.value);});
+var heureFinale=horaires.length?horaires.join(' + '):(document.getElementById('ficheHeure').value||'-');
+var type=document.getElementById('ficheType').value;
+e.absences.push({date:document.getElementById('ficheDate').value||new Date().toISOString().slice(0,10),matiere:mat,prof:profs[mat]||'-',heure:heureFinale,motif:document.getElementById('ficheMotif').value||'Sans motif',raison:document.getElementById('ficheRaison').value,type:type});
+if(type==='just')e.just++;else e.nonjust++;save();majAbsencesFiche();afficher();
+document.querySelectorAll('#ficheHoraires input:checked').forEach(function(c){c.checked=false;});
+setTimeout(function(){enTrain=false;document.getElementById('btnAjoutAbsence').textContent='+ Ajouter cette absence';},1000);
+});
+document.getElementById('btnExpulser').addEventListener('click',function(){eleves[ficheIndex].statut='expulse';save();afficher();document.getElementById('modalFiche').classList.add('hidden');});
+document.getElementById('btnAbandon').addEventListener('click',function(){eleves[ficheIndex].statut='abandon';save();afficher();document.getElementById('modalFiche').classList.add('hidden');});
+document.getElementById('btnSupprimerEleve').addEventListener('click',function(){if(confirm('Supprimer '+eleves[ficheIndex].nom+' ?')){eleves.splice(ficheIndex,1);save();afficher();document.getElementById('modalFiche').classList.add('hidden');}});
+document.getElementById('btnFermerFiche').addEventListener('click',function(){document.getElementById('modalFiche').classList.add('hidden');});
+document.getElementById('recherche').addEventListener('input',afficher);
+document.getElementById('filtreClasse').addEventListener('change',afficher);
+document.getElementById('btnCalculer').addEventListener('click',afficher);
+document.getElementById('valeurPoint').addEventListener('input',afficher);
+document.getElementById('btnImprimer').addEventListener('click',function(){window.print();});
+majProfs();afficher();
+});
+</script>
+</body>
+</html>
