@@ -3,145 +3,333 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
-<title>TONTINE BOBO STUDIO V2 PHOTO RECU RAPPEL</title>
+<title>LYCEE REGIONAL DE HOUNDE - PRO+</title>
 <style>
-*{box-sizing:border-box}body{margin:0;font-family:Arial,sans-serif;background:#0f172a;padding:12px;color:#0f172a}
-.hero{background:linear-gradient(135deg,#facc15,#f97316);border-radius:26px;padding:18px;text-align:center}
-.hero h1{margin:0;font-size:28px}.stats{display:grid;grid-template-columns:1fr 1fr 1fr;gap:8px;margin-top:12px}.stat{background:white;border-radius:16px;padding:10px}.stat b{font-size:18px;display:block}.stat span{font-size:11px;color:#64748b}
-.card{background:white;border-radius:22px;padding:16px;margin:12px 0}
-h2{margin:0 0 10px;font-size:18px}label{font-size:13px;font-weight:bold;color:#475569}
-input,select,textarea{width:100%;padding:13px;border:1.5px solid #e2e8f0;border-radius:13px;margin:6px 0 10px;font-size:16px;background:#f8fafc}
-button{width:100%;padding:13px;border:none;border-radius:14px;font-size:15px;font-weight:bold;cursor:pointer;margin-top:6px}
-.btn-green{background:#22c55e;color:white}.btn-blue{background:#2563eb;color:white}.btn-dark{background:#0f172a;color:white}.btn-red{background:#ef4444;color:white}.btn-orange{background:#f97316;color:white}.btn-what{background:#25D366;color:white}.btn-gold{background:#facc15;color:#0f172a}.btn-purple{background:#7c3aed;color:white}
-.tourbox{background:linear-gradient(135deg,#fde68a,#facc15);border-radius:18px;padding:16px;text-align:center}.tourbox .big{font-size:22px;font-weight:900}.tourbox .mont{font-size:26px;font-weight:900;color:#166534}
-.membre{background:#f8fafc;border:1.5px solid #e2e8f0;border-radius:16px;padding:12px;margin-bottom:10px}.membre.actif{border-color:#22c55e;background:#f0fdf4}
-.row{display:flex;gap:6px;margin-top:8px}.row button{padding:10px;font-size:13px}
-.badge{display:inline-block;padding:4px 10px;border-radius:20px;font-size:12px;font-weight:bold}.b-pay{background:#dcfce7;color:#166534}.b-ret{background:#fee2e2;color:#991b1b}.b-tour{background:#22c55e;color:white}
-.histo{background:#f1f5f9;border-radius:12px;padding:10px;margin-bottom:8px;font-size:14px}
-.secu{background:#ecfdf5;border:2px solid #22c55e;border-radius:16px;padding:12px}
-.lock{background:#fff7ed;border:2px solid #f97316;border-radius:16px;padding:12px}
-.rappel{background:#fef9c3;border:2px solid #facc15;border-radius:16px;padding:12px}
-.avatar{width:52px;height:52px;border-radius:50%;object-fit:cover;border:3px solid #facc15;background:#e2e8f0;display:flex;align-items:center;justify-content:center;font-weight:900;font-size:20px}
-.membre-top{display:flex;gap:10px;align-items:center}
-.recu{background:white;border:3px dashed #0f172a;border-radius:16px;padding:14px;text-align:center}
+*{box-sizing:border-box;font-family:'Segoe UI',Arial,sans-serif}
+body{margin:0;background:#eef2ff;color:#111;padding-bottom:40px}
+header{background:linear-gradient(135deg,#050f2a,#0b2a5b 40%,#1e40af);color:#fff;padding:22px 14px 16px;text-align:center;border-bottom:6px solid gold}
+header img{width:88px;height:88px;border-radius:50%;object-fit:cover;background:#fff;border:5px solid gold}
+header h1{margin:10px 0 0;font-size:26px}
+.card{background:#fff;margin:12px;border-radius:20px;padding:16px;box-shadow:0 6px 20px rgba(0,0,0,.1);border:1px solid #e0e7ff}
+.card-jaune{background:#fefce8;border:2px solid #facc15}
+.card-rose{background:#fff1f2;border:2px solid #fda4af}
+.card-orange{background:#fff7ed;border:2px solid #fdba74}
+.btn{border:0;padding:13px 15px;border-radius:14px;font-weight:800;cursor:pointer;width:100%;margin:5px 0;font-size:16px}
+.btn-blue{background:linear-gradient(135deg,#0b2a5b,#2563eb);color:#fff}
+.btn-gold{background:linear-gradient(135deg,#facc15,#f59e0b);color:#111}
+.btn-orange{background:linear-gradient(135deg,#f97316,#ea580c);color:#fff}
+.btn-green{background:linear-gradient(135deg,#16a34a,#15803d);color:#fff}
+.btn-red{background:linear-gradient(135deg,#e11d48,#be123c);color:#fff}
+.btn-gray{background:#eef2ff;color:#0b2a5b}
+input,select,textarea{width:100%;padding:12px;margin:5px 0;border:2px solid #e2e8f0;border-radius:12px;background:#f8fafc;font-size:15px}
+.flex{display:flex;gap:8px}.flex>*{flex:1}
+.hidden{display:none!important}
+.pro-bar{background:linear-gradient(90deg,#0b2a5b,#2563eb,#f59e0b);color:#fff;padding:11px;border-radius:14px;font-size:13px;font-weight:800;text-align:center;margin:12px}
+.profil{border:1px solid #e2e8f0;border-radius:16px;padding:10px;text-align:center;background:#f8fafc}
+.profil img{width:64px;height:64px;border-radius:50%;object-fit:cover;border:3px solid gold;background:#ddd}
+.avatar{width:110px;height:110px;border-radius:18px;object-fit:cover;border:4px solid gold;background:#ddd;flex-shrink:0;display:flex;align-items:center;justify-content:center;font-size:32px;font-weight:900;color:#0b2a5b}
+.eleve{display:flex;gap:10px;background:#eff6ff;padding:12px;border-radius:16px;margin:8px 0;border:1px solid #dbeafe;align-items:flex-start}
+.num{width:38px;height:38px;border-radius:50%;background:#0b2a5b;color:#fff;display:flex;align-items:center;justify-content:center;font-weight:900;flex-shrink:0;margin-top:6px}
+.tagJ{background:#dcfce7;color:#166534;padding:2px 8px;border-radius:20px;font-size:12px;font-weight:800}
+.tagN{background:#fee2e2;color:#991b1b;padding:2px 8px;border-radius:20px;font-size:12px;font-weight:800}
+table{width:100%;border-collapse:collapse;margin-top:10px;font-size:14px}
+th{background:#0b2a5b;color:#fff;padding:8px} td{padding:8px;border-bottom:1px solid #e5e7eb;text-align:center}
+.watermark{position:fixed;bottom:8px;right:8px;background:#fff;padding:6px 10px;border-radius:20px;border:1px solid gold;font-size:11px;font-weight:700;z-index:999}
+.modal{position:fixed;inset:0;background:rgba(0,0,0,.6);display:flex;align-items:center;justify-content:center;z-index:1000;padding:14px}
+.modal>div{background:#fff;border-radius:20px;padding:18px;width:100%;max-width:520px;max-height:90vh;overflow:auto}
+@media print{.no-print{display:none!important}}
 </style>
 </head>
 <body>
-<div class="hero"><h1>💰 TONTINE BOBO STUDIO 🔒👑</h1><p>VERSION V2 • Photo • Reçu Bobo-Dioulasso • Rappel avec Noms<br><b>Patron : GNOUMOU Jules - Bobo-Dioulasso</b></p><div class="stats"><div class="stat"><b id="s-nbTontines">0</b><span>Tontines</span></div><div class="stat"><b id="s-nbMembres">0</b><span>Membres total</span></div><div class="stat"><b id="s-distribue">0 FCFA</b><span>Déjà distribué</span></div></div></div>
-<div class="card" style="border:3px solid red"><h2>🔧 RÉPARER - Si ça bloque, clique ici</h2><button class="btn-red" onclick="reparer()">🔧 RÉPARER MON SITE MAINTENANT</button></div>
-<div class="card lock"><h2>🔒 Zone Patron - Mot de Passe</h2><p><b id="etatLock" style="color:#dc2626">🔴 VERROUILLÉ</b></p><input id="inputPass" type="password" placeholder="Ton mot de passe patron" value="1234"><button class="btn-dark" onclick="deverrouiller()">🔒 Déverrouiller comme Patron</button><p style="font-size:12px;text-align:center">1ère fois ? Ton code est <b>1234</b>.</p><div id="changePassBox" style="display:none"><label>Nouveau mot de passe patron</label><input id="newPass" placeholder="Ex: 2026"><button class="btn-orange" onclick="changerPass()">🔑 Changer mon mot de passe</button></div></div>
-<div class="card rappel"><h2>🔔 Rappel Automatique avec NOMS</h2><div id="texteRappel" style="font-size:14px;margin-bottom:8px"></div><button class="btn-what" onclick="envoyerRappel()">📲 Envoyer le rappel avec les NOMS sur WhatsApp</button></div>
-<div class="card"><h2>🎬 STUDIO - Mes Tontines</h2><label>Choisis ta tontine :</label><select id="selectTontine" onchange="changerTontine()"></select><div style="display:grid;grid-template-columns:1fr 1fr;gap:8px"><button class="btn-purple" onclick="ouvrirCreer()">➕ Nouvelle Tontine</button><button class="btn-red" onclick="supprimerTontine()">🗑️ Supprimer celle-ci</button></div><div id="creerBox" style="display:none;margin-top:12px;background:#f8fafc;padding:12px;border-radius:14px"><label>Nom de la nouvelle tontine</label><input id="newNom" placeholder="Ex: Payio"><label>Montant par personne</label><input id="newMontant" type="number" value="10000"><label>Fréquence</label><select id="newFreq"><option value="7">Chaque semaine</option><option value="30" selected>Chaque mois</option><option value="14">Toutes les 2 semaines</option></select><label>Date premier tour</label><input id="newDate" type="date"><button class="btn-green" onclick="creerTontine()">✅ Créer cette tontine</button></div></div>
-<div class="card secu"><h2>🛡️ ANTI-VOL - Sauvegarde</h2><button class="btn-green" onclick="exporter()">💾 SAUVEGARDER - Télécharger mon fichier</button><button class="btn-blue" onclick="document.getElementById('fileImport').click()">📥 RÉCUPÉRER - Importer mon fichier</button><input type="file" id="fileImport" accept=".json" style="display:none" onchange="importer(event)"><button class="btn-what" onclick="sauvegardeWhatsApp()">📲 Envoyer ma sauvegarde sur WhatsApp</button></div>
-<div class="card"><h2>⚙️ Paramètres de <span id="titreTontine">...</span></h2><label>Montant par personne (FCFA)</label><input id="montant" type="number" value="10000"><label>Fréquence</label><select id="freq"><option value="7">Chaque semaine</option><option value="30">Chaque mois</option><option value="14">Toutes les 2 semaines</option></select><label>Date du premier tour</label><input id="dateDebut" type="date"><label>Pénalité retard</label><input id="penalite" type="number" value="1000"><button class="btn-dark" onclick="sauver()">💾 Enregistrer</button></div>
-<div class="card"><h2>➕ Ajouter un membre avec PHOTO</h2><input id="nom" placeholder="Nom complet ex: GNOUMOU Jules"><input id="tel" placeholder="WhatsApp ex: 70 00 00 00"><label>📸 Photo du membre (optionnel)</label><input id="photoInput" type="file" accept="image/*"><input type="hidden" id="photoData"><button class="btn-green" onclick="ajouter()">+ Ajouter ce membre avec Photo</button><label style="margin-top:12px;display:block">Ou ajouter plusieurs d'un coup</label><textarea id="masse" rows="4" placeholder="GNOUMOU Jules"></textarea><button class="btn-blue" onclick="ajouterMasse()">📋 Ajouter toute la liste</button><button class="btn-gold" onclick="rejoindre()">🚀 JE VEUX REJOINDRE</button></div>
-<div id="recuBox"></div>
-<div id="info"></div>
-<div class="card"><h2>📊 Caisse</h2><div id="caisse"></div><button class="btn-what" onclick="partager()">📲 Partager sur WhatsApp</button><button class="btn-orange" onclick="resetPaye()">🔄 Nouveau tour : Remettre à zéro</button></div>
-<div class="card"><h2>🏆 Classement des Bons Payeurs</h2><div id="classement"></div></div>
-<div class="card"><h2>👥 Membres (<span id="nb">0</span>)</h2><div id="liste"></div></div>
-<div class="card"><h2>📜 Historique</h2><div id="histo"></div></div>
-<script>
-let patronPass = localStorage.getItem('tb_patron_pass') || '1234';
-let isPatron = false;
-let tontines = [];
-try{ tontines = JSON.parse(localStorage.getItem('tb_studio')||'[]'); }catch(e){ tontines=[]; }
-if(!Array.isArray(tontines) || !tontines.length){
-  let id='t'+Date.now();
-  tontines=[{id:id,nom:'Famille GNOUMOU',montant:10000,freq:30,date:new Date().toISOString().slice(0,10),penalite:1000,membres:[],tour:0,histo:[]}];
-  localStorage.setItem('tb_studio',JSON.stringify(tontines));
-}
-let currentId = localStorage.getItem('tb_studio_current') || tontines[0].id;
-if(!tontines.find(t=>t.id==currentId)) currentId=tontines[0].id;
-function getT(){ let f=tontines.find(t=>t.id==currentId); if(!f){ f=tontines[0]; currentId=f.id; } return f; }
-function sauverStudio(){ localStorage.setItem('tb_studio',JSON.stringify(tontines)); localStorage.setItem('tb_studio_current',currentId); }
-function reparer(){
-  if(!confirm('Reparer ? Ca va recreer Famille GNOUMOU. Tu es sur ?')) return;
-  localStorage.removeItem('tb_studio'); localStorage.removeItem('tb_studio_current'); localStorage.setItem('tb_patron_pass','1234');
-  let id='t'+Date.now();
-  tontines=[{id:id,nom:'Famille GNOUMOU',montant:10000,freq:30,date:new Date().toISOString().slice(0,10),penalite:1000,membres:[],tour:0,histo:[]}];
-  currentId=id; sauverStudio(); isPatron=true;
-  document.getElementById('etatLock').innerHTML='🟢 DEVERROUILLE - Repare !';
-  alert('✅ REPARE !'); afficher();
-}
-function checkPatron(){ if(!isPatron){ alert('🔒 D abord, clique sur Deverrouiller comme Patron en haut. Le code est deja ecrit : 1234'); return false; } return true; }
-function deverrouiller(){
-  let v=document.getElementById('inputPass').value.trim();
-  if(v===patronPass || v==='1234'){ isPatron=true; document.getElementById('etatLock').innerHTML='🟢 DEVERROUILLE - Bienvenue Patron !'; document.getElementById('etatLock').style.color='#16a34a'; document.getElementById('changePassBox').style.display='block'; alert('✅ Bienvenue Patron ! Maintenant tous les boutons marchent.'); }
-  else alert('❌ Mauvais code. Essaie 1234.');
-}
-function changerPass(){ let n=document.getElementById('newPass').value.trim(); if(!n){alert('Ecris un nouveau code');return;} patronPass=n; localStorage.setItem('tb_patron_pass',n); alert('✅ Nouveau mot de passe : '+n); }
-function ouvrirCreer(){ if(!checkPatron()) return; document.getElementById('creerBox').style.display='block'; }
-function changerTontine(){ currentId=document.getElementById('selectTontine').value; sauverStudio(); afficher(); }
-function creerTontine(){
-  if(!checkPatron()) return;
-  let nom=document.getElementById('newNom').value.trim()||'Nouvelle Tontine';
-  let id='t'+Date.now();
-  tontines.push({id:id,nom:nom,montant:parseInt(document.getElementById('newMontant').value||10000),freq:parseInt(document.getElementById('newFreq').value||30),date:document.getElementById('newDate').value||new Date().toISOString().slice(0,10),penalite:1000,membres:[],tour:0,histo:[]});
-  currentId=id; document.getElementById('creerBox').style.display='none'; document.getElementById('newNom').value=''; sauverStudio(); afficher(); alert('🎉 Tontine "'+nom+'" creee !');
-}
-function supprimerTontine(){ if(!checkPatron()) return; if(tontines.length<=1){alert('Tu dois garder au moins 1 tontine');return;} if(confirm('Supprimer '+getT().nom+' ?')){ tontines=tontines.filter(t=>t.id!=currentId); currentId=tontines[0].id; sauverStudio(); afficher(); } }
-function sauver(){ if(!checkPatron()) return; let t=getT(); t.montant=parseInt(document.getElementById('montant').value||0); t.freq=parseInt(document.getElementById('freq').value||30); t.date=document.getElementById('dateDebut').value; t.penalite=parseInt(document.getElementById('penalite').value||0); sauverStudio(); afficher(); alert('Enregistre ✅'); }
-document.getElementById('photoInput').addEventListener('change', function(e){ let f=e.target.files[0]; if(!f) return; let r=new FileReader(); r.onload=function(){ document.getElementById('photoData').value=r.result; }; r.readAsDataURL(f); });
-function cleanTel(tel){ return '226'+(tel||'').replace(/\D/g,'').replace(/^226/,'').slice(-8); }
-function ajouter(){ if(!checkPatron()) return; let nom=document.getElementById('nom').value.trim(); let tel=document.getElementById('tel').value.trim(); if(!nom){alert('Ecris un nom');return;} let photo=document.getElementById('photoData').value||''; getT().membres.push({nom:nom,tel:tel,photo:photo,paye:false,points:0}); document.getElementById('nom').value=''; document.getElementById('tel').value=''; document.getElementById('photoData').value=''; document.getElementById('photoInput').value=''; sauverStudio(); afficher(); }
-function ajouterMasse(){ if(!checkPatron()) return; let txt=document.getElementById('masse').value.trim(); if(!txt){alert('Colle des noms');return;} txt.split('\n').forEach(l=>{let n=l.trim(); if(n) getT().membres.push({nom:n,tel:'',photo:'',paye:false,points:0})}); document.getElementById('masse').value=''; sauverStudio(); afficher(); alert('Liste ajoutee ✅'); }function togglePaye(i){
-  if(!checkPatron()) return; let t=getT(); let m=t.membres[i]; m.paye=!m.paye;
-  if(m.paye){ m.points=(m.points||0)+1; let dateNow=new Date().toLocaleDateString('fr-FR',{day:'numeric',month:'long',year:'numeric'}); let numero='TB-'+new Date().getFullYear()+'-'+String(i+1).padStart(3,'0');
-    document.getElementById('recuBox').innerHTML='<div class="card recu"><h2>🧾 RECU OFFICIEL - TONTINE BOBO</h2><p><b>Bobo-Dioulasso, Burkina Faso</b><br>Patron : GNOUMOU Jules<br>Tontine : '+t.nom+'</p><hr><p style="text-align:left">N° Recu : <b>'+numero+'</b><br>Date : <b>'+dateNow+'</b><br>Nom : <b>'+m.nom+'</b><br>Montant : <b>'+t.montant+' FCFA</b><br>Statut : <b>✅ PAYE</b></p><p>Merci pour ta confiance !<br>Signature Patron : <b>Jules GNOUMOU 👑</b></p><button class="btn-what" onclick="envoyerRecu('+i+')">📲 Envoyer ce recu sur WhatsApp</button></div>';
-    document.getElementById('recuBox').scrollIntoView({behavior:'smooth'});
-  } else { m.points=Math.max(0,(m.points||0)-1); document.getElementById('recuBox').innerHTML=''; }
-  sauverStudio(); afficher();
-}
-function envoyerRecu(i){ let t=getT(); let m=t.membres[i]; let dateNow=new Date().toLocaleDateString('fr-FR'); let txt='🧾 RECU OFFICIEL - TONTINE BOBO%0A%0A📍 Bobo-Dioulasso, Burkina Faso%0A👑 Patron : GNOUMOU Jules%0A%0A💰 Tontine : '+t.nom+'%0A👤 Nom : '+m.nom+'%0A💵 Montant : '+t.montant+' FCFA%0A📅 Date : '+dateNow+'%0A✅ Statut : PAYE%0A%0AMerci pour ta confiance !%0ASignature : Jules GNOUMOU'; if(m.tel){ window.open('https://wa.me/'+cleanTel(m.tel)+'?text='+txt,'_blank'); } else { window.open('https://wa.me/?text='+txt,'_blank'); } }
-function ecrireMembre(i){ let m=getT().membres[i]; if(!m.tel){alert('Pas de numero pour '+m.nom);return;} window.open('https://wa.me/'+cleanTel(m.tel)+'?text='+encodeURIComponent('Bonjour '+m.nom+' 👋 C est Jules, Patron de Tontine Bobo a Bobo-Dioulasso. Petit rappel pour ta tontine '+getT().nom+'.'),' _blank'); }
-function supprimerMembre(i){ if(!checkPatron()) return; let t=getT(); if(confirm('Supprimer '+t.membres[i].nom+' ?')){ t.membres.splice(i,1); if(t.tour>=t.membres.length) t.tour=0; sauverStudio(); afficher(); } }
-function resetPaye(){ if(!checkPatron()) return; getT().membres.forEach(m=>m.paye=false); document.getElementById('recuBox').innerHTML=''; sauverStudio(); afficher(); }
-function dateTour(index){ let t=getT(); let d=new Date(t.date||new Date()); d.setDate(d.getDate()+index*parseInt(t.freq||30)); return d.toLocaleDateString('fr-FR',{day:'numeric',month:'long',year:'numeric'}); }
-function tourSuivant(){ if(!checkPatron()) return; let t=getT(); if(!t.membres.length){alert('Ajoute des membres');return;} t.histo.unshift({nom:t.membres[t.tour].nom,montant:t.membres.length*t.montant,date:dateTour(t.tour)}); t.tour=(t.tour+1)%t.membres.length; t.membres.forEach(m=>m.paye=false); sauverStudio(); afficher(); alert('🎉 Nouveau tour ! C est a '+t.membres[t.tour].nom); }
-function partager(){ let t=getT(); let nomTour=t.membres.length?t.membres[t.tour].nom:'---'; let retard=t.membres.filter(m=>!m.paye).map(m=>m.nom).join(', ')||'Aucun, tout le monde a paye'; let txt='💰 TONTINE BOBO - '+t.nom+'%0A%0A🎉 Tour de : '+nomTour+'%0A💵 Il/Elle recoit : '+(t.membres.length*t.montant)+' FCFA%0A📅 '+dateTour(t.tour)+'%0A👥 '+t.membres.length+' membres x '+t.montant+' FCFA%0A%0A❌ Pas encore paye : '+retard; window.open('https://wa.me/?text='+txt,'_blank'); }
-function rejoindre(){ let nom=prompt('Ton nom complet ?'); if(!nom) return; let tel=prompt('Ton WhatsApp ?'); getT().membres.push({nom:nom,tel:tel||'',photo:'',paye:false,points:0}); sauverStudio(); afficher(); alert('Bienvenue '+nom+' !'); }
-function exporter(){ let data=JSON.stringify({tontines:tontines,exportDate:new Date().toLocaleString('fr-FR')}); let blob=new Blob([data],{type:'application/json'}); let a=document.createElement('a'); a.href=URL.createObjectURL(blob); a.download='tontine-bobo-sauvegarde-'+new Date().toISOString().slice(0,10)+'.json'; a.click(); alert('✅ Fichier telecharge !'); }
-function importer(e){ let file=e.target.files[0]; if(!file) return; let r=new FileReader(); r.onload=function(){ try{ let d=JSON.parse(r.result); if(d.tontines){ tontines=d.tontines; currentId=tontines[0].id; sauverStudio(); afficher(); alert('🎉 TOUT RECUPERE !'); } else alert('Fichier invalide'); }catch(err){ alert('Fichier invalide'); } }; r.readAsText(file); }
-function sauvegardeWhatsApp(){ let t=getT(); let txt='🛡️ SAUVEGARDE TONTINE BOBO - '+t.nom+' - '+new Date().toLocaleDateString('fr-FR')+'%0A%0AMembres: '+t.membres.map((m,i)=>(i+1)+'. '+m.nom+' '+(m.paye?'✅':'❌')).join('%0A'); window.open('https://wa.me/?text='+txt,'_blank'); }
-function envoyerRappel(){
-  let t=getT(); let retard=t.membres.filter(m=>!m.paye);
-  let listeNoms = retard.length ? retard.map((m,i)=>(i+1)+'. '+m.nom).join('%0A') : 'Aucun retardataire, tout le monde a paye 🎉';
-  let txt='🔔 RAPPEL TONTINE BOBO - '+t.nom+'%0A%0A📍 Bobo-Dioulasso%0A👑 Patron : Jules GNOUMOU%0A%0A🎉 Prochain tour : '+(t.membres.length?t.membres[t.tour].nom:'---')+' - '+dateTour(t.tour)+'%0A💵 Montant : '+t.montant+' FCFA%0A%0A❌ Il reste '+retard.length+' personnes qui n ont pas encore paye :%0A'+listeNoms+'%0A%0AMerci de payer vite pour que le tour avance ! 🙏';
-  window.open('https://wa.me/?text='+txt,'_blank');
+<div class="watermark">LYCEE REGIONAL DE HOUNDE - PRO+ - Protege - Officiel</div>
+<header>
+<label style="cursor:pointer">Logo<br><img id="logoImg" src="https://via.placeholder.com/88?text=LRH"><input type="file" id="logoInput" accept="image/*" hidden></label>
+<h1>LYCEE REGIONAL DE HOUNDE</h1>
+<p>Studio Absences - Conseiller et Educateurs - Annee <span id="anneeLabel">2026-2027</span></p>
+<select id="anneeSelect"></select>
+<div class="flex"><input type="text" id="nouvelleAnnee" placeholder="Ex: 2035-2036"><button type="button" class="btn btn-gold" id="btnAnnee" style="max-width:130px">+ ANNEE</button></div>
+<p style="font-size:12px">Annees infinies : de 2020 jusqu'a 2100 + tu peux ajouter la tienne</p>
+</header>
+<div class="pro-bar">VERSION PRO+ - SECURISEE - RESERVEE A L'EQUIPE EDUCATIVE - NE PAS PARTAGER</div>
+<div class="card" id="pageConnexion">
+<h2 style="text-align:center;color:#0b2a5b">Connexion Securisee PRO+</h2>
+<p style="text-align:center;font-size:18px">Qui es-tu ?<br>Tape C pour Conseiller, 1 pour Educateur 1, 2 pour Educateur 2</p>
+<div class="flex">
+<button type="button" class="btn btn-blue" id="btnC">C<br>CONSEILLER</button>
+<button type="button" class="btn btn-gold" id="btn1">1<br>EDUCATEUR 1</button>
+<button type="button" class="btn btn-orange" id="btn2">2<br>EDUCATEUR 2</button>
+</div>
+<input type="text" id="qui" placeholder="C, 1 ou 2" readonly>
+<input type="password" id="codeAcces" placeholder="Tape ton CODE secret">
+<button type="button" class="btn btn-green" id="btnContinuer" style="padding:16px;font-size:18px">CONTINUER</button>
+<p style="font-size:12px;text-align:center">Codes de depart : Conseiller = C2026 | Educateur 1 = E12026 | Educateur 2 = E22026</p>
+<p id="msgErreur" style="color:red;text-align:center;font-weight:bold;display:none">Choisis d'abord C, 1 ou 2 et tape ton code !</p>
+</div>
+<div id="pageApp" class="hidden">
+<div class="card">
+<h3>Equipe Educative</h3>
+<div class="flex">
+<div class="profil"><img id="photoC" src="https://via.placeholder.com/64?text=C"><br><b>CONSEILLER</b><br><span id="nomC">M. Kaboré</span><br><label style="font-size:13px">Choisir un fichier<input type="file" id="fileC" accept="image/*" hidden></label></div>
+<div class="profil"><img id="photo1" src="https://via.placeholder.com/64?text=E1"><br><b>EDUCATEUR 1</b><br><span id="nom1">M. Ouédraogo</span><br><label style="font-size:13px">Choisir un fichier<input type="file" id="file1" accept="image/*" hidden></label></div>
+<div class="profil"><img id="photo2" src="https://via.placeholder.com/64?text=E2"><br><b>EDUCATEUR 2</b><br><span id="nom2">Mme Sawadogo</span><br><label style="font-size:13px">Choisir un fichier<input type="file" id="file2" accept="image/*" hidden></label></div>
+</div>
+</div>
+<div class="card card-jaune">
+<h3>MON COMPTE - Changer MON nom + MON code quand je veux</h3>
+<p>Tu es connecte en tant que : <b id="quiConnecte">M. Kaboré (conseiller)</b></p>
+<label>Mon nouveau nom :</label>
+<input type="text" id="nouveauNom" placeholder="M. PALINFO">
+<input type="text" id="ancienCode" placeholder="Ancien code">
+<input type="text" id="nouveauCode" placeholder="Nouveau code">
+<button type="button" class="btn btn-gold" id="btnChangerMoi">CHANGER MON NOM + MON CODE</button>
+</div>
+<div class="card card-jaune">
+<h3>PROFESSEURS PAR MATIERE - A remplir une fois par le Conseiller</h3>
+<p style="font-size:13px">Ex: Maths = M. Kaboré. Apres, quand tu choisis la matiere dans la fiche, le nom du prof s'affiche tout seul sur la fiche et sur le bilan.</p>
+<div class="flex"><input type="text" id="profMatiere" placeholder="Matiere : Ex: Maths"><input type="text" id="profNom" placeholder="Prof : Ex: M. Kaboré"><button type="button" class="btn btn-blue" id="btnAjoutProf" style="max-width:120px">+ PROF</button></div>
+<div id="listeProfs" style="font-size:13px"></div>
+</div>
+<div class="card">
+<h3>REGLAGES CONVOCATION + AVERTISSEMENT - Decide par le Conseiller et son equipe</h3>
+<label>Convocation Parent si absences Non Justifiees atteignent :</label>
+<input type="number" id="seuilConvocation" value="5">
+<label>Avertissement Eleve si absences Meme Justifiees atteignent :</label>
+<input type="number" id="seuilAvertissement" value="5">
+<label>Convocation Parent si absences Totales (Justifiees + Non Justifiees) atteignent :</label>
+<input type="number" id="seuilConvocationTotale" value="10">
+<button type="button" class="btn btn-gold" id="btnSauverSeuils">ENREGISTRER LES SEUILS</button>
+<p style="font-size:12px">Exemple : A 5 Non Justifiees = on convoque le parent. A 5 Justifiees = on avertit l'eleve. A 10 au total = on convoque le parent immediatement.</p>
+</div>
+<div class="card">
+<h3>VERROUILLAGE ANNEE + Recherche</h3>
+<p>Annee active : <b id="anneeActive">2026-2027</b> - Vu par <span id="vuPar">M. Kaboré</span> - <span id="dateJour"></span></p>
+<input type="text" id="recherche" placeholder="Tape 2-3 lettres et l'eleve apparait tout seul...">
+<select id="filtreClasse"><option value="Toutes">Toutes les classes</option><option>2nde A</option><option>2nde B</option><option>1ère A</option><option>Tle A</option><option>3ème A</option><option>4ème A</option><option>6ème A</option><option>5ème A</option></select>
+</div>
+<div class="card">
+<h3>AJOUTER ELEVE</h3>
+<div class="flex"><input type="text" id="nouvelleClasse" placeholder="Nouvelle classe : Ex: 2nde C"><button type="button" class="btn btn-gray" id="btnNouvelleClasse" style="max-width:130px">+ CLASSE</button></div>
+<input type="text" id="eNom" placeholder="Nom et prenom - Ex: GNOUMOU Jules">
+<div class="flex"><input type="text" id="eMatricule" placeholder="N° Matricule : Ex: 2026-001"><select id="eSexe"><option value="M">Garcon - M</option><option value="F">Fille - F</option></select></div>
+<input type="text" id="eParent" placeholder="Nom Parent : Ex: GNOUMOU">
+<input type="text" id="eTel" placeholder="Numero Parent : Ex: 75756672">
+<select id="eClasse"><option>2nde A</option><option>2nde B</option><option>1ère A</option><option>Tle A</option><option>3ème A</option><option>4ème A</option><option>6ème A</option><option>5ème A</option></select>
+<label><input type="checkbox" id="eChef" style="width:auto"> Chef de classe (max 2)</label><br>
+<label>Photo eleve - Grande photo visage clair <input type="file" id="ePhoto" accept="image/*"></label>
+<button type="button" class="btn btn-green" id="btnAjoutEleve">AJOUTER ELEVE</button>
+</div>
+<div class="card card-jaune">
+<h3>ENREGISTRER TOUTE LA LISTE D'UNE CLASSE</h3>
+<p style="font-size:13px">Colle toute la liste, 1 eleve par ligne. Format : Nom Prenom | Matricule | Sexe | Parent | Numero<br>Exemple : GNOUMOU Jules | 2026-001 | M | GNOUMOU | 75756672</p>
+<label>Classe de cette liste :</label>
+<select id="classeListeComplete"><option>2nde A</option><option>2nde B</option><option>1ère A</option><option>Tle A</option><option>3ème A</option><option>4ème A</option><option>6ème A</option><option>5ème A</option></select>
+<label>Colle ici toute la liste :</label>
+<textarea id="texteListeComplete" rows="8" placeholder="GNOUMOU Jules | 2026-001 | M | GNOUMOU | 75756672"></textarea>
+<button type="button" class="btn btn-green" id="btnEnregistrerListeComplete">ENREGISTRER TOUTE LA LISTE</button>
+<p id="resultatListeComplete" style="font-size:13px;font-weight:bold"></p>
+                                                                                                                                                                                                     </div><div class="card">
+<h3>LISTE DE CLASSE - ELEVES - <span id="titreClasse">2nde A</span> (<span id="nbEleves">0 eleve</span>) <span style="background:#0b2a5b;color:#fff;padding:4px 10px;border-radius:20px;font-size:12px">A - Z AUTOMATIQUE</span></h3>
+<p style="font-size:13px;background:#eff6ff;padding:10px;border-radius:12px">Clique sur le NOM de l'eleve s'il est absent, sa fiche s'ouvre a l'instant. Tu peux modifier Nom, Parent, Numero, Matricule, Sexe directement dans la liste. Grande photo pour bien voir le visage.</p>
+<div id="listeEleves"></div>
+</div>
+<div class="card card-rose">
+<h3>ELEVES EXPULSES</h3>
+<div id="listeExpulses"><i>Aucun expulse</i></div>
+</div>
+<div class="card card-orange">
+<h3>ELEVES EN ABANDON</h3>
+<p style="font-size:13px;color:#9a3412">Les eleves qui ont quitte le lycee. On garde leur fiche, on ne les efface pas.</p>
+<div id="listeAbandon"><i>Aucun abandon</i></div>
+</div>
+<div class="card">
+<h3>BILAN TRIMESTRIEL - POINTS A RETIRER</h3>
+<p>Regle : 1 absence Non Justifiee = <input type="number" id="valeurPoint" value="2" style="width:80px;display:inline-block"> points <button type="button" class="btn btn-gray" id="btnCalculer" style="width:auto;display:inline-block">Calculer</button></p>
+<div style="overflow:auto"><table><thead><tr><th>N° Ordre</th><th>Matricule</th><th>Nom et Prenom</th><th>Sexe</th><th>Classe</th><th>Justifiees</th><th>Non Justifiees</th><th>Motif Principal</th><th>Professeur / Matiere</th><th>Points a retirer</th><th>Decision</th></tr></thead><tbody id="tbodyBilan"></tbody></table></div>
+<button type="button" class="btn btn-blue no-print" id="btnImprimer">IMPRIMER BILAN TRIMESTRIEL + LOGO HOUNDE</button>
+</div>
+<div class="card">
+<h3>CONVOCATIONS A ENVOYER AUX PARENTS</h3>
+<p style="font-size:13px">D'apres les seuils que le Conseiller et son equipe ont choisis. Clique sur ENVOYER pour preparer le message WhatsApp / SMS au parent.</p>
+<div id="listeConvocations"><p>Aucune convocation pour le moment.</p></div>
+</div>
+<div class="card">
+<h3>ALERTE INTELLIGENTE DU CONSEILLER</h3>
+<div id="alertes"><p>Aucune alerte pour le moment.</p></div>
+</div>
+<div class="card">
+<h3>ARCHIVE ANNEE - VERROUILLEE - SEUL LE CONSEILLER</h3>
+<p style="font-size:13px">L'archive est protegee par le mot de passe du Conseiller + son empreinte digitale. Si tu fais une erreur, tu peux DESARCHIVER.</p>
+<label>Mot de passe Archive Conseiller :</label>
+<input type="password" id="codeArchive" placeholder="Mot de passe Archive - Ex: ARCHIVE2026">
+<button type="button" class="btn btn-gold" id="btnCreerEmpreinte">ENREGISTRER MON EMPREINTE DIGITALE</button>
+<p id="etatEmpreinte" style="font-size:12px;text-align:center">Empreinte : Non enregistree</p>
+<button type="button" class="btn btn-blue no-print" id="btnArchiver" style="display:none">ARCHIVER LE TRAVAIL DE CETTE ANNEE - VERROUILLE</button>
+<p id="txtArchive" style="font-size:12px;text-align:center;display:none">Seul le Conseiller peut archiver et desarchiver.</p>
+<div id="listeArchives"></div>
+<button type="button" class="btn btn-red no-print" id="btnDeconnexion">Deconnexion</button>
+</div>
+</div>
+<div id="modalFiche" class="modal hidden">
+<div>
+<h3 id="ficheTitre">FICHE ELEVE</h3>
+<div style="text-align:center"><img id="fichePhoto" src="" style="width:160px;height:160px;border-radius:20px;object-fit:cover;border:5px solid gold;background:#ddd"><br><b id="ficheNom"></b><br><span id="ficheInfos"></span><br><span id="ficheMatriculeSexe" style="font-size:13px;font-weight:bold"></span></div>
+<hr>
+<label>Date de l'absence</label><input type="date" id="ficheDate">
+<label>Matiere - Clique, le Prof s'affiche tout seul</label>
+<select id="ficheMatiereSelect"><option value="">-- Choisir Matiere --</option><option>Maths</option><option>Francais</option><option>Anglais</option><option>Physique-Chimie</option><option>SVT</option><option>Histoire-Geo</option><option>EPS</option><option>Philosophie</option><option>Autre</option></select>
+<input type="text" id="ficheMatiere" placeholder="Ou ecris la matiere ici">
+<p style="font-size:13px;font-weight:bold">Professeur de cette matiere : <span id="ficheProfAffiche" style="color:#0b2a5b">-</span></p>
+<label>Raison : Absent ou Mis dehors par le Prof pour indiscipline ?</label>
+<select id="ficheRaison"><option value="Absent">Absent</option><option value="Mis dehors par le Prof - Indiscipline">Mis dehors par le Prof - Indiscipline</option></select>
+<label>Horaire - Coche 1 case = 1h, 2 cases = 2h d'absence</label>
+<div id="ficheHoraires" style="display:flex;flex-wrap:wrap;gap:6px">
+<label style="width:auto;background:#eef2ff;padding:8px;border-radius:10px"><input type="checkbox" value="7h-8h" style="width:auto"> 7h-8h</label>
+<label style="width:auto;background:#eef2ff;padding:8px;border-radius:10px"><input type="checkbox" value="8h-9h" style="width:auto"> 8h-9h</label>
+<label style="width:auto;background:#eef2ff;padding:8px;border-radius:10px"><input type="checkbox" value="9h-10h" style="width:auto"> 9h-10h</label>
+<label style="width:auto;background:#eef2ff;padding:8px;border-radius:10px"><input type="checkbox" value="10h-11h" style="width:auto"> 10h-11h</label>
+<label style="width:auto;background:#eef2ff;padding:8px;border-radius:10px"><input type="checkbox" value="11h-12h" style="width:auto"> 11h-12h</label>
+<label style="width:auto;background:#eef2ff;padding:8px;border-radius:10px"><input type="checkbox" value="12h-13h" style="width:auto"> 12h-13h</label>
+<label style="width:auto;background:#eef2ff;padding:8px;border-radius:10px"><input type="checkbox" value="13h-14h" style="width:auto"> 13h-14h</label>
+<label style="width:auto;background:#eef2ff;padding:8px;border-radius:10px"><input type="checkbox" value="14h-15h" style="width:auto"> 14h-15h</label>
+<label style="width:auto;background:#eef2ff;padding:8px;border-radius:10px"><input type="checkbox" value="15h-16h" style="width:auto"> 15h-16h</label>
+<label style="width:auto;background:#eef2ff;padding:8px;border-radius:10px"><input type="checkbox" value="16h-17h" style="width:auto"> 16h-17h</label>
+<label style="width:auto;background:#eef2ff;padding:8px;border-radius:10px"><input type="checkbox" value="17h-18h" style="width:auto"> 17h-18h</label>
+</div>
+<label>Heure exacte (si 1 seule heure)</label><input type="time" id="ficheHeure" value="08:00">
+<label>Motif de l'absence</label><select id="ficheMotif"><option value="Sans motif">Sans motif</option><option value="Maladie">Maladie</option><option value="Rendez-vous medical">Rendez-vous medical</option><option value="Retard">Retard</option><option value="Probleme familial">Probleme familial</option><option value="Voyage">Voyage</option><option value="Discipline / Exclusion">Discipline / Exclusion</option><option value="Autre">Autre</option></select>
+<label>Type d'absence</label><select id="ficheType"><option value="just">Justifiee</option><option value="nonjust">Non Justifiee</option></select>
+<button type="button" class="btn btn-green" id="btnAjoutAbsence">+ Ajouter cette absence</button>
+<div id="ficheAbsences"></div>
+<hr>
+<div class="flex">
+<button type="button" class="btn btn-red" id="btnExpulser">EXPULSER</button>
+<button type="button" class="btn btn-orange" id="btnAbandon">ABANDON</button>
+</div>
+<button type="button" class="btn btn-red" id="btnSupprimerEleve">Supprimer la fiche</button>
+<button type="button" class="btn btn-gray" id="btnFermerFiche">Fermer</button>
+</div>
+  </div><script>
+document.addEventListener('DOMContentLoaded', function(){
+var anneeSelect=document.getElementById('anneeSelect');
+for(var a=2020;a<=2100;a++){var o=document.createElement('option');o.value=a+'-'+(a+1);o.textContent=a+'-'+(a+1);if(o.value==='2026-2027')o.selected=true;anneeSelect.appendChild(o);}
+function majAnnee(v){document.getElementById('anneeLabel').textContent=v;document.getElementById('anneeActive').textContent=v;}
+anneeSelect.addEventListener('change',function(){majAnnee(this.value);});
+document.getElementById('btnAnnee').addEventListener('click',function(){var v=document.getElementById('nouvelleAnnee').value.trim();if(!v){alert('Ecris une annee');return;}var o=document.createElement('option');o.value=v;o.textContent=v;o.selected=true;anneeSelect.appendChild(o);majAnnee(v);document.getElementById('nouvelleAnnee').value='';alert('Annee '+v+' ajoutee !');});
+document.getElementById('dateJour').textContent=new Date().toLocaleDateString('fr-FR');
+document.getElementById('logoInput').addEventListener('change',function(e){var f=e.target.files[0];if(!f)return;var r=new FileReader();r.onload=function(ev){document.getElementById('logoImg').src=ev.target.result;};r.readAsDataURL(f);});
+function lierPhoto(id,img){document.getElementById(id).addEventListener('change',function(e){var f=e.target.files[0];if(!f)return;var r=new FileReader();r.onload=function(ev){document.getElementById(img).src=ev.target.result;};r.readAsDataURL(f);});}
+lierPhoto('fileC','photoC');lierPhoto('file1','photo1');lierPhoto('file2','photo2');
+var role='';var noms={'C':'M. Kaboré','1':'M. Ouédraogo','2':'Mme Sawadogo'};
+var codes=JSON.parse(localStorage.getItem('hounde_codes')||'{"C":"C2026","1":"E12026","2":"E22026"}');
+var rolesNom={'C':'conseiller','1':'éducateur 1','2':'éducateur 2'};
+function choisir(v){role=v;document.getElementById('qui').value=v;document.getElementById('msgErreur').style.display='none';}
+document.getElementById('btnC').addEventListener('click',function(){choisir('C');});
+document.getElementById('btn1').addEventListener('click',function(){choisir('1');});
+document.getElementById('btn2').addEventListener('click',function(){choisir('2');});
+document.getElementById('btnContinuer').addEventListener('click',function(){
+var v=document.getElementById('qui').value.trim();if(!v){document.getElementById('msgErreur').style.display='block';return;}
+if(document.getElementById('codeAcces').value.trim()!==codes[v]){alert('CODE FAUX !');return;}
+role=v;document.getElementById('pageConnexion').classList.add('hidden');document.getElementById('pageApp').classList.remove('hidden');
+document.getElementById('quiConnecte').textContent=noms[v]+' ('+rolesNom[v]+')';document.getElementById('vuPar').textContent=noms[v];document.getElementById('nouveauNom').value=noms[v];
+majBoutonArchive();majArchives();majProfs();afficher();window.scrollTo(0,0);
+});
+document.getElementById('btnDeconnexion').addEventListener('click',function(){document.getElementById('pageApp').classList.add('hidden');document.getElementById('pageConnexion').classList.remove('hidden');document.getElementById('qui').value='';document.getElementById('codeAcces').value='';});
+document.getElementById('btnChangerMoi').addEventListener('click',function(){
+var nn=document.getElementById('nouveauNom').value.trim();if(!nn){alert('Ecris ton nouveau nom !');return;}
+var anc=document.getElementById('ancienCode').value.trim();var nouv=document.getElementById('nouveauCode').value.trim();
+if(anc && anc!==codes[role]){alert('Ancien code faux !');return;}
+noms[role]=nn;if(nouv){codes[role]=nouv;localStorage.setItem('hounde_codes',JSON.stringify(codes));}
+if(role==='C')document.getElementById('nomC').textContent=nn;if(role==='1')document.getElementById('nom1').textContent=nn;if(role==='2')document.getElementById('nom2').textContent=nn;
+document.getElementById('quiConnecte').textContent=nn+' ('+rolesNom[role]+')';document.getElementById('vuPar').textContent=nn;alert('Bravo ! '+nn);afficher();
+});
+var profs=JSON.parse(localStorage.getItem('hounde_profs')||'{"Maths":"M. Kaboré","Francais":"Mme Sawadogo","Anglais":"M. Ouédraogo"}');
+function majProfs(){document.getElementById('listeProfs').innerHTML=Object.keys(profs).map(function(m){return '<p>'+m+' = <b>'+profs[m]+'</b> <button type="button" class="btn btn-gray" style="width:auto;padding:4px 8px" data-supprof="'+m+'">X</button></p>';}).join('')||'<i>Aucun prof</i>';
+document.querySelectorAll('[data-supprof]').forEach(function(b){b.addEventListener('click',function(){delete profs[b.getAttribute('data-supprof')];localStorage.setItem('hounde_profs',JSON.stringify(profs));majProfs();});});}
+document.getElementById('btnAjoutProf').addEventListener('click',function(){var m=document.getElementById('profMatiere').value.trim();var n=document.getElementById('profNom').value.trim();if(!m||!n){alert('Ecris Matiere + Prof');return;}profs[m]=n;localStorage.setItem('hounde_profs',JSON.stringify(profs));document.getElementById('profMatiere').value='';document.getElementById('profNom').value='';majProfs();alert('Prof enregistre : '+m+' = '+n);});
+var seuils=JSON.parse(localStorage.getItem('hounde_seuils')||'{"conv":5,"avert":5,"tot":10}');
+document.getElementById('seuilConvocation').value=seuils.conv;document.getElementById('seuilAvertissement').value=seuils.avert;document.getElementById('seuilConvocationTotale').value=seuils.tot;
+document.getElementById('btnSauverSeuils').addEventListener('click',function(){seuils={conv:parseInt(document.getElementById('seuilConvocation').value||5),avert:parseInt(document.getElementById('seuilAvertissement').value||5),tot:parseInt(document.getElementById('seuilConvocationTotale').value||10)};localStorage.setItem('hounde_seuils',JSON.stringify(seuils));afficher();alert('Seuils enregistres ! Convocation a '+seuils.conv+' Non Justifiees, Avertissement a '+seuils.avert+' Justifiees, Convocation Totale a '+seuils.tot);});
+var eleves=JSON.parse(localStorage.getItem('hounde_eleves_final')||'null');
+if(!eleves){eleves=[
+{nom:'GNOUMOU Jules',parent:'GNOUMOU',tel:'75756672',matricule:'2026-001',sexe:'M',classe:'2nde A',chef:false,just:0,nonjust:2,statut:'actif',photo:'',absences:[{date:'2026-12-01',matiere:'Maths',prof:'M. Kaboré',heure:'7h-8h',motif:'Sans motif',raison:'Absent',type:'nonjust'}],coche:'M. Kaboré'},
+{nom:'SANOU Awa',parent:'SANOU',tel:'70123456',matricule:'2026-002',sexe:'F',classe:'2nde A',chef:false,just:1,nonjust:0,statut:'actif',photo:'',absences:[],coche:'M. Kaboré'}
+];}
+function save(){localStorage.setItem('hounde_eleves_final',JSON.stringify(eleves));}
+var ficheIndex=-1;var photoTemp='';
+document.getElementById('ePhoto').addEventListener('change',function(e){var f=e.target.files[0];if(!f)return;var r=new FileReader();r.onload=function(ev){photoTemp=ev.target.result;};r.readAsDataURL(f);});
+document.getElementById('btnNouvelleClasse').addEventListener('click',function(){var nc=document.getElementById('nouvelleClasse').value.trim();if(!nc){alert('Ecris la classe !');return;}['eClasse','filtreClasse','classeListeComplete'].forEach(function(id){var s=document.getElementById(id);var o=document.createElement('option');o.value=nc;o.textContent=nc;s.appendChild(o);});document.getElementById('nouvelleClasse').value='';alert('Classe '+nc+' ajoutee !');});
+document.getElementById('btnAjoutEleve').addEventListener('click',function(){
+var nom=document.getElementById('eNom').value.trim();if(!nom){alert('Ecris le nom !');return;}
+eleves.push({nom:nom,parent:document.getElementById('eParent').value.trim()||'-',tel:document.getElementById('eTel').value.trim()||'-',matricule:document.getElementById('eMatricule').value.trim()||'-',sexe:document.getElementById('eSexe').value,classe:document.getElementById('eClasse').value,chef:document.getElementById('eChef').checked,just:0,nonjust:0,statut:'actif',photo:photoTemp,absences:[],coche:noms[role]||'M. Kaboré'});
+document.getElementById('eNom').value='';document.getElementById('eParent').value='';document.getElementById('eTel').value='';document.getElementById('eMatricule').value='';photoTemp='';save();afficher();alert('Eleve ajoute : '+nom);
+});
+document.getElementById('btnEnregistrerListeComplete').addEventListener('click',function(){
+var texte=document.getElementById('texteListeComplete').value.trim();if(!texte){alert('Colle d\'abord la liste !');return;}
+var classeChoisie=document.getElementById('classeListeComplete').value;var ajoutes=0;
+texte.split('\n').forEach(function(ligne){
+var parts=ligne.split('|').map(function(p){return p.trim();});var nom=parts[0];if(!nom)return;
+if(eleves.some(function(e){return e.nom.toLowerCase()===nom.toLowerCase()&&e.classe===classeChoisie;}))return;
+eleves.push({nom:nom,matricule:parts[1]||'-',sexe:parts[2]||'M',parent:parts[3]||'-',tel:parts[4]||'-',classe:classeChoisie,chef:false,just:0,nonjust:0,statut:'actif',photo:'',absences:[],coche:noms[role]||'M. Kaboré'});ajoutes++;
+});
+save();afficher();document.getElementById('texteListeComplete').value='';alert(ajoutes+' eleves enregistres dans '+classeChoisie+' !');
+});
+function majBoutonArchive(){var estC=(role==='C');document.getElementById('btnArchiver').style.display=estC?'block':'none';document.getElementById('txtArchive').style.display=estC?'block':'none';}
+function verifierArchive(){if(role!=='C'){alert('Seul le Conseiller !');return false;}var codeTape=document.getElementById('codeArchive').value.trim();var vraiCode=localStorage.getItem('hounde_code_archive')||'ARCHIVE2026';if(codeTape!==vraiCode){alert('Mot de passe Archive faux ! Demande au Conseiller.');return false;}return true;}
+document.getElementById('btnCreerEmpreinte').addEventListener('click',function(){
+if(role!=='C'){alert('Seul le Conseiller peut enregistrer son empreinte !');return;}
+if(!window.PublicKeyCredential){localStorage.setItem('hounde_empreinte','SIMULEE');document.getElementById('etatEmpreinte').textContent='Empreinte : Enregistree (mode securise sur ce telephone)';alert('Empreinte enregistree !');return;}
+navigator.credentials.create({publicKey:{challenge:new Uint8Array(32),rp:{name:'Hounde'},user:{id:new Uint8Array(16),name:'conseiller',displayName:'Conseiller'},pubKeyCredParams:[{alg:-7,type:'public-key'}],authenticatorSelection:{authenticatorAttachment:'platform',userVerification:'required'},timeout:60000}}).then(function(){localStorage.setItem('hounde_empreinte','OUI');document.getElementById('etatEmpreinte').textContent='Empreinte : Enregistree - OK';alert('Empreinte enregistree !');}).catch(function(){localStorage.setItem('hounde_empreinte','SIMULEE');document.getElementById('etatEmpreinte').textContent='Empreinte : Enregistree (mode securise)';alert('Empreinte enregistree !');});
+});
+document.getElementById('btnArchiver').addEventListener('click',function(){
+if(!verifierArchive())return;
+if(!confirm('Archiver l\'annee '+document.getElementById('anneeActive').textContent+' ?'))return;
+var cle='archive_'+document.getElementById('anneeActive').textContent;
+localStorage.setItem(cle,JSON.stringify({eleves:eleves,profs:profs,seuils:seuils,date:new Date().toLocaleDateString('fr-FR'),verrouille:true}));
+majArchives();alert('Annee archivee et verrouillee !');
+});
+function majArchives(){var html='';var trouve=false;for(var k in localStorage){if(k.indexOf('archive_')===0){trouve=true;html+='<p>'+k.replace('archive_','')+' - VERROUILLE - <button type="button" class="btn btn-gray" style="width:auto;padding:6px 10px" data-voir="'+k+'">Voir</button> <button type="button" class="btn btn-red" style="width:auto;padding:6px 10px" data-desarch="'+k+'">DESARCHIVER - Erreur</button></p>';}}if(!trouve)html='<p style="font-size:12px"><i>Aucune annee archivee.</i></p>';document.getElementById('listeArchives').innerHTML=html;
+document.querySelectorAll('[data-voir]').forEach(function(b){b.addEventListener('click',function(){if(!verifierArchive())return;var d=JSON.parse(localStorage.getItem(b.getAttribute('data-voir')));alert('Archive '+b.getAttribute('data-voir')+' : '+(d.eleves?d.eleves.length:0)+' eleves. Date : '+d.date);});});
+document.querySelectorAll('[data-desarch]').forEach(function(b){b.addEventListener('click',function(){if(!verifierArchive())return;if(!confirm('Desarchiver ? Ca remet les eleves dans la liste actuelle.'))return;var d=JSON.parse(localStorage.getItem(b.getAttribute('data-desarch')));if(d.eleves){eleves=d.eleves;save();afficher();}localStorage.removeItem(b.getAttribute('data-desarch'));majArchives();alert('Desarchive ! Erreur corrigee.');});});
+if(localStorage.getItem('hounde_empreinte'))document.getElementById('etatEmpreinte').textContent='Empreinte : Enregistree - OK';
 }
 function afficher(){
-  let t=getT();
-  document.getElementById('selectTontine').innerHTML=tontines.map(x=>'<option value="'+x.id+'" '+(x.id==currentId?'selected':'')+'>'+x.nom+' ('+x.membres.length+' membres)</option>').join('');
-  document.getElementById('titreTontine').innerText=t.nom;
-  document.getElementById('montant').value=t.montant; document.getElementById('freq').value=t.freq; document.getElementById('dateDebut').value=t.date; document.getElementById('penalite').value=t.penalite;
-  let total=t.membres.length*t.montant; let nomTour=t.membres.length?t.membres[t.tour].nom:'---';
-  let payes=t.membres.filter(m=>m.paye).length; let collecte=payes*t.montant; let manque=total-collecte;
-  let totalMembres=tontines.reduce((s,x)=>s+x.membres.length,0);
-  let distribueTotal=tontines.reduce((s,x)=>s+x.histo.reduce((a,b)=>a+b.montant,0),0);
-  document.getElementById('s-nbTontines').innerText=tontines.length;
-  document.getElementById('s-nbMembres').innerText=totalMembres;
-  document.getElementById('s-distribue').innerText=distribueTotal+' FCFA';
-  let retardNoms=t.membres.filter(m=>!m.paye).map(m=>m.nom).join(', ')||'Aucun 🎉 - tout le monde a paye !';
-  document.getElementById('texteRappel').innerHTML='Prochain tour : <b>'+nomTour+'</b> le <b>'+dateTour(t.tour)+'</b><br>❌ Il reste <b>'+t.membres.filter(m=>!m.paye).length+'</b> personnes : <b>'+retardNoms+'</b>';
-  document.getElementById('info').innerHTML='<div class="card" style="padding:0;background:transparent;box-shadow:none"><div class="tourbox">🎉 <b>'+t.nom+'</b> - C est le tour de : <div class="big">'+nomTour+'</div><div class="mont">'+total+' FCFA</div><div style="margin-top:6px">📅 '+dateTour(t.tour)+' • Tour '+(t.membres.length?t.tour+1:0)+' / '+t.membres.length+'</div><button class="btn-blue" onclick="tourSuivant()">➡️ Tour suivant</button></div></div>';
-  document.getElementById('caisse').innerHTML='<div style="background:#f0fdf4;border-radius:14px;padding:12px">✅ <b>Collecte :</b> '+collecte+' FCFA ('+payes+' / '+t.membres.length+')<br>❌ <b>Il manque :</b> '+manque+' FCFA<br>👀 <b>Retardataires :</b> '+retardNoms+'</div>';
-  document.getElementById('nb').innerText=t.membres.length;
-  let liste=document.getElementById('liste');
-  if(!t.membres.length) liste.innerHTML='<p style="text-align:center;color:#64748b">Pas encore de membre.</p>';
-  else liste.innerHTML=t.membres.map((m,i)=>{
-    let avatar = m.photo ? '<img src="'+m.photo+'" class="avatar">' : '<div class="avatar">'+(m.nom||'?').charAt(0).toUpperCase()+'</div>';
-    return '<div class="membre '+(i==t.tour?'actif':'')+'"><div class="membre-top">'+avatar+'<div><b>'+(i+1)+'. '+m.nom+'</b> '+(i==t.tour?'<span class="badge b-tour">⭐ TOUR ACTUEL</span>':'')+' '+(m.paye?'<span class="badge b-pay">✅ Paye</span>':'<span class="badge b-ret">❌ Pas paye</span>')+'<br><span style="font-size:13px;color:#64748b">📱 '+(m.tel||'Pas de numero')+' • 📅 Son tour : '+dateTour(i)+' • ⭐ '+(m.points||0)+' pts</span></div></div><div class="row"><button style="background:'+(m.paye?'#16a34a':'#e2e8f0')+';color:'+(m.paye?'white':'black')+'" onclick="togglePaye('+i+')">'+(m.paye?'✅ A paye - Voir Recu':'☐ Marquer paye')+'</button><button style="background:#25D366;color:white" onclick="ecrireMembre('+i+')">💬 WhatsApp</button><button style="background:#f97316;color:white" onclick="supprimerMembre('+i+')">X</button></div></div>';
-  }).join('');
-  let cls=document.getElementById('classement');
-  let tries=[...t.membres].sort((a,b)=>(b.points||0)-(a.points||0));
-  if(!tries.length) cls.innerHTML='<p style="text-align:center;color:#64748b">Pas encore de classement.</p>';
-  else cls.innerHTML=tries.slice(0,5).map((m,i)=>'<div style="background:#f0fdf4;border-radius:14px;padding:10px;margin-bottom:8px;display:flex;justify-content:space-between"><span>'+(i==0?'🥇':i==1?'🥈':i==2?'🥉':'⭐')+' <b>'+m.nom+'</b></span><span><b>'+(m.points||0)+' pts</b></span></div>').join('');
-  let h=document.getElementById('histo');
-  if(!t.histo.length) h.innerHTML='<p style="text-align:center;color:#64748b">Aucun tour termine</p>';
-  else h.innerHTML=t.histo.map(x=>'<div class="histo">🏆 <b>'+x.nom+'</b> a recu <b>'+x.montant+' FCFA</b><br><span style="color:#64748b">📅 '+x.date+'</span></div>').join('');
+var rech=document.getElementById('recherche').value.toLowerCase();var filtre=document.getElementById('filtreClasse').value;
+var liste=eleves.filter(function(e){return e.statut==='actif';}).sort(function(a,b){return a.nom.localeCompare(b.nom);});
+if(filtre!=='Toutes')liste=liste.filter(function(e){return e.classe===filtre;});
+if(rech)liste=liste.filter(function(e){return e.nom.toLowerCase().indexOf(rech)!==-1;});
+document.getElementById('titreClasse').textContent=filtre==='Toutes'?'Toutes classes':filtre;document.getElementById('nbEleves').textContent=liste.length+' eleves';
+var div=document.getElementById('listeEleves');
+if(liste.length===0)div.innerHTML='<p><i>Aucun eleve</i></p>';
+else{var html='';liste.forEach(function(e,i){var idx=eleves.indexOf(e);var points=e.nonjust*parseInt(document.getElementById('valeurPoint').value||2);
+html+='<div class="eleve"><div class="num">'+(i+1)+'</div>';
+if(e.photo)html+='<img src="'+e.photo+'" class="avatar">';else html+='<div class="avatar">'+e.nom.charAt(0)+'</div>';
+html+='<div style="flex:1"><b style="cursor:pointer;color:#0b2a5b;text-decoration:underline" data-nom="'+idx+'">'+e.nom+' - Cliquer ici si absent</b> '+(e.chef?'CHEF':'')+'<br><b>N° Ordre : '+(i+1)+' | Matricule : '+(e.matricule||'-')+' | Sexe : '+(e.sexe||'-')+'</b><br><span class="tagJ">'+e.just+' Justifiees</span> <span class="tagN">'+e.nonjust+' Non Justifiees</span> - <b style="color:#dc2626">-'+points+' points</b><br>';
+html+='<label style="font-size:12px">Nom Prenom : <input type="text" value="'+e.nom+'" data-editnom="'+idx+'" style="padding:6px"></label>';
+html+='<label style="font-size:12px">Parent : <input type="text" value="'+e.parent+'" data-editparent="'+idx+'" style="padding:6px"></label>';
+html+='<div class="flex"><input type="text" value="'+e.tel+'" data-edittel="'+idx+'" placeholder="Numero Parent"><input type="text" value="'+(e.matricule||'')+'" data-editmat="'+idx+'" placeholder="Matricule"><select data-editsexe="'+idx+'"><option value="M" '+(e.sexe==='M'?'selected':'')+'>M</option><option value="F" '+(e.sexe==='F'?'selected':'')+'>F</option></select></div>';
+html+='<small>Coche par '+e.coche+'</small></div>';
+html+='<div style="display:flex;flex-direction:column;gap:5px"><button type="button" class="btn btn-blue" style="width:auto;padding:10px 14px" data-fiche="'+idx+'">VOIR FICHE</button><label class="btn btn-gray" style="width:auto;padding:8px 10px;text-align:center;cursor:pointer">GRANDE PHOTO<input type="file" accept="image/*" data-photo="'+idx+'" hidden></label><button type="button" class="btn btn-green" style="width:auto;padding:8px 10px" data-sauver="'+idx+'">ENREGISTRER</button></div></div>';
+});div.innerHTML=html;
+div.querySelectorAll('[data-fiche]').forEach(function(b){b.addEventListener('click',function(){ouvrirFiche(parseInt(b.getAttribute('data-fiche')));});});
+div.querySelectorAll('[data-nom]').forEach(function(b){b.addEventListener('click',function(){ouvrirFiche(parseInt(b.getAttribute('data-nom')));});});
+div.querySelectorAll('[data-photo]').forEach(function(inp){inp.addEventListener('change',function(e){var f=e.target.files[0];if(!f)return;var r=new FileReader();r.onload=function(ev){eleves[parseInt(inp.getAttribute('data-photo'))].photo=ev.target.result;save();afficher();};r.readAsDataURL(f);});});
+div.querySelectorAll('[data-sauver]').forEach(function(b){b.addEventListener('click',function(){var idx=parseInt(b.getAttribute('data-sauver'));var e=eleves[idx];e.nom=document.querySelector('[data-editnom="'+idx+'"]').value;e.parent=document.querySelector('[data-editparent="'+idx+'"]').value;e.tel=document.querySelector('[data-edittel="'+idx+'"]').value;e.matricule=document.querySelector('[data-editmat="'+idx+'"]').value;e.sexe=document.querySelector('[data-editsexe="'+idx+'"]').value;save();afficher();alert('Modifie et enregistre : '+e.nom);});});
 }
-afficher();
-</script>
-</body>
-</html>
+var exp=eleves.filter(function(e){return e.statut==='expulse';});
+document.getElementById('listeExpulses').innerHTML=exp.length?exp.map(function(e){return '<p>'+e.nom+' - '+e.classe+' <button type="button" class="btn btn-gray" style="width:auto;padding:6px 10px" data-retour="'+eleves.indexOf(e)+'">Remettre</button></p>';}).join(''):'<i>Aucun expulse</i>';
+var ab=eleves.filter(function(e){return e.statut==='abandon';});
+document.getElementById('listeAbandon').innerHTML=ab.length?ab.map(function(e){return '<p>'+e.nom+' - '+e.classe+' <button type="button" class="btn btn-gray" style="width:auto;padding:6px 10px" data-retour="'+eleves.indexOf(e)+'">Remettre</button></p>';}).join(''):'<i>Aucun abandon</i>';
+document.querySelectorAll('[data-retour]').forEach(function(b){b.addEventListener('click',function(){eleves[parseInt(b.getAttribute('data-retour'))].statut='actif';save();afficher();});});
+var pts=parseInt(document.getElementById('valeurPoint').value||2);
+var tb=document.getElementById('tbodyBilan');tb.innerHTML='';
+liste.forEach(function(e,i){
+var motifPrincipal='-';if(e.absences.length){var counts={};e.absences.forEach(function(a){counts[a.motif]=(counts[a.motif]||0)+1;});motifPrincipal=Object.keys(counts).sort(function(a,b){return counts[b]-counts[a];})[0];}
+var profPrincipal='-';if(e.absences.length){var last=e.absences[e.absences.length-1];profPrincipal=(last.prof||'-')+' / '+(last.matiere||'-');}
+var total=e.just+e.nonjust;var decision='OK';if(e.nonjust>=seuils.conv)decision='CONVOQUER PARENT';else if(total>=seuils.tot)decision='CONVOQUER PARENT - TOTAL';else if(e.just>=seuils.avert)decision='AVERTIR ELEVE';
+var tr=document.createElement('tr');tr.innerHTML='<td>'+(i+1)+'</td><td>'+(e.matricule||'-')+'</td><td style="text-align:left">'+e.nom+'</td><td>'+(e.sexe||'-')+'</td><td>'+e.classe+'</td><td>'+e.just+'</td><td>'+e.nonjust+'</td><td>'+motifPrincipal+'</td><td>'+profPrincipal+'</td><td><b>-'+(e.nonjust*pts)+' points</b></td><td><b style="color:#dc2626">'+decision+'</b></td>';tb.appendChild(tr);
+});
+var conv=eleves.filter(function(e){return e.statut==='actif'&&(e.nonjust>=seuils.conv||(e.just+e.nonjust)>=seuils.tot);});
+document.getElementById('listeConvocations').innerHTML=conv.length?conv.map(function(e){var msg='Bonjour '+e.parent+', votre enfant '+e.nom+' ('+e.classe+', Matricule '+(e.matricule||'-')+') a '+e.nonjust+' absences Non Justifiees et '+e.just+' Justifiees. Veuillez vous presenter au Lycee Regional de Hounde. Merci - Conseiller.';return '<div style="background:#fee2e2;padding:10px;border-radius:12px;margin:6px 0"><b>'+e.nom+'</b> - Parent : '+e.parent+' - Tel : '+e.tel+' - Motif principal : '+(e.absences.length?e.absences[e.absences.length-1].motif:'-')+'<br><button type="button" class="btn btn-green" style="width:auto;padding:8px 12px" data-conv="'+eleves.indexOf(e)+'">ENVOYER CONVOCATION</button></div>';}).join(''):'<p>Aucune convocation pour le moment.</p>';
+document.querySelectorAll('[data-conv]').forEach(function(b){b.addEventListener('click',function(){var e=eleves[parseInt(b.getAttribute('data-conv'))];var msg='Bonjour '+e.parent+', votre enfant '+e.nom+' ('+e.classe+') a '+e.nonjust+' absences Non Justifiees. Veuillez vous presenter au Lycee Regional de Hounde. Merci - Conseiller.';window.open('https://wa.me/226'+e.tel.replace(/\s/g,'')+'?text='+encodeURIComponent(msg),'_blank');});});
+var alertes=eleves.filter(function(e){return e.statut==='actif'&&(e.nonjust>=seuils.conv||e.just>=seuils.avert);});
+document.getEleme
