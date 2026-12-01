@@ -127,7 +127,7 @@ th{background:#0b2a5b;color:#fff;padding:8px} td{padding:8px;border-bottom:1px s
 <textarea id="texteListeComplete" rows="8" placeholder="GNOUMOU Jules | 2026-001 | M | GNOUMOU | 75756672"></textarea>
 <button type="button" class="btn btn-green" id="btnEnregistrerListeComplete">ENREGISTRER TOUTE LA LISTE</button>
 <p id="resultatListeComplete" style="font-size:13px;font-weight:bold"></p>
-                                                                                                                                                                                                     </div><div class="card">
+                                                                                          </div><div class="card">
 <h3>LISTE DE CLASSE - ELEVES - <span id="titreClasse">2nde A</span> (<span id="nbEleves">0 eleve</span>) <span style="background:#0b2a5b;color:#fff;padding:4px 10px;border-radius:20px;font-size:12px">A - Z AUTOMATIQUE</span></h3>
 <p style="font-size:13px;background:#eff6ff;padding:10px;border-radius:12px">Clique sur le NOM de l'eleve s'il est absent, sa fiche s'ouvre a l'instant. Tu peux modifier Nom, Parent, Numero, Matricule, Sexe directement dans la liste. Grande photo pour bien voir le visage.</p>
 <div id="listeEleves"></div>
@@ -208,7 +208,7 @@ th{background:#0b2a5b;color:#fff;padding:8px} td{padding:8px;border-bottom:1px s
 <button type="button" class="btn btn-red" id="btnSupprimerEleve">Supprimer la fiche</button>
 <button type="button" class="btn btn-gray" id="btnFermerFiche">Fermer</button>
 </div>
-  </div><script>
+</div><script>
 document.addEventListener('DOMContentLoaded', function(){
 var anneeSelect=document.getElementById('anneeSelect');
 for(var a=2020;a<=2100;a++){var o=document.createElement('option');o.value=a+'-'+(a+1);o.textContent=a+'-'+(a+1);if(o.value==='2026-2027')o.selected=true;anneeSelect.appendChild(o);}
