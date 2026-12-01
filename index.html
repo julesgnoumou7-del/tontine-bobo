@@ -906,4 +906,126 @@ nouv
 );
 }
 );
+}let btnGen = $('btnGenerer');
+if (btnGen) {
+btnGen.addEventListener(
+'click',
+function() {
+let t = texteRappel();
+let z = $('blocRappel');
+if (z) {
+z.textContent = t;
 }
+}
+);
+}
+let btnExp = $('btnExporter');
+if (btnExp) {
+btnExp.addEventListener(
+'click',
+function() {
+let txt = 'Nom;Matricule;Sexe;' +
+'Classe;Just;NonJust\n';
+eleves.forEach(
+function(e) {
+txt += e.nom + ';' +
+e.matricule + ';' +
+e.sexe + ';' +
+e.classe + ';' +
+e.just + ';' +
+e.nonjust + '\n';
+}
+);
+let blob = new Blob(
+[txt],
+{type: 'text/csv'}
+);
+let a = document.createElement(
+'a'
+);
+a.href = URL.createObjectURL(
+blob
+);
+a.download = 'absences.csv';
+a.click();
+}
+);
+}
+let btnImp = $('btnImprimer');
+if (btnImp) {
+btnImp.addEventListener(
+'click',
+function() {
+window.print();
+}
+);
+}
+let btnEff = $('btnEffacerTout');
+if (btnEff) {
+btnEff.addEventListener(
+'click',
+function() {
+if (anneeVerrouillee) {
+alert(
+'Annee verrouillee. ' +
+'Deverrouillez d abord.'
+);
+return;
+}
+if (!confirm(
+'Effacer tout ?'
+)) return;
+eleves = [];
+sauver();
+afficher();
+majBoutonsClasses();
+}
+);
+}
+let inpLogo = $('logoInput');
+if (inpLogo) {
+inpLogo.addEventListener(
+'change',
+function(ev) {
+let f = ev.target.files[0];
+if (!f) return;
+let r = new FileReader();
+r.onload = function(e) {
+let img = $('logoImg');
+if (img) {
+img.src = e.target.result;
+}
+};
+r.readAsDataURL(f);
+}
+);
+}
+let fClasse = $('filtreClasse');
+if (fClasse) {
+fClasse.addEventListener(
+'change',
+function() {
+$('classeAfficheeTexte')
+.textContent =
+fClasse.value;
+afficher();
+majBoutonsClasses();
+}
+);
+}
+let rech = $('recherche');
+if (rech) {
+rech.addEventListener(
+'input',
+function() {
+afficher();
+}
+);
+}
+charger();
+majEtatVerrou();
+majBoutonsClasses();
+afficher();
+</script>
+</body>
+</html>
